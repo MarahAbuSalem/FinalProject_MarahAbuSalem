@@ -24,7 +24,7 @@ public class OrderSuccessActivity extends AppCompatActivity {
         btnContinueShopping.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(OrderSuccessActivity.this, HomeActivity.class);
+                Intent intent = new Intent(OrderSuccessActivity.this, HomeScreenActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();

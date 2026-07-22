@@ -112,7 +112,7 @@ public class ProfileScreen extends AppCompatActivity {
         navHome.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ProfileScreen.this, HomeActivity.class);
+                Intent intent = new Intent(ProfileScreen.this, HomeScreenActivity.class);
                 startActivity(intent);
                 finish();
             }

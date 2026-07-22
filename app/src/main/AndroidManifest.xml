@@ -12,11 +12,33 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FinalProject">
         <activity
-            android:name=".activities.CartActivity"
+            android:name=".activities.AccessoriesActivity"
             android:exported="false" />
         <activity
-            android:name=".activities.HomeActivity"
+            android:name=".activities.BeautyActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.CategoriesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.ElectronicsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.FashionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.HomeProductsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.ShoesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.HomeScreenActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.CartActivity"
+            android:exported="false" />
+
         <activity
             android:name=".activities.HelpSupportActivity"
             android:exported="false" />
@@ -26,7 +48,6 @@
         <activity
             android:name=".activities.PaymentMethodsActivity"
             android:exported="false" />
-
         <activity
             android:name=".activities.OrderSuccessActivity"
             android:exported="false" />
@@ -58,7 +79,7 @@
             android:name=".activities.MyAddressesActivity"
             android:exported="false" />
         <activity
-            android:name=".AddAddressActivity"
+            android:name=".activities.AddAddressActivity"
             android:exported="false" />
     </application>
 

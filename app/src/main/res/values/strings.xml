@@ -1,6 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- ==================== عام ==================== -->
     <string name="app_name">NovaMart</string>
     <string name="tagline">Shop More, Save More</string>
+
+    <!-- ==================== Login ==================== -->
     <string name="welcome_back">Welcome Back!</string>
     <string name="login_subtitle">Login to continue shopping</string>
     <string name="email_hint">Enter your email</string>
@@ -12,6 +17,8 @@
     <string name="facebook_text">Facebook</string>
     <string name="no_account_text">Don\'t have an account? </string>
     <string name="register_link">Register</string>
+
+    <!-- ==================== Register ==================== -->
     <string name="create_account">Create Account</string>
     <string name="register_subtitle">Sign up to get started</string>
     <string name="fullname_hint">Enter your name</string>
@@ -22,6 +29,8 @@
     <string name="register_btn">Register</string>
     <string name="have_account_text">Already have an account? </string>
     <string name="login_link">Login</string>
+
+    <!-- ==================== Profile ==================== -->
     <string name="my_orders">My Orders</string>
     <string name="my_addresses">My Addresses</string>
     <string name="payment_methods">Payment Methods</string>
@@ -30,6 +39,8 @@
     <string name="logout">Logout</string>
     <string name="default_user_name"></string>
     <string name="default_user_email"></string>
+
+    <!-- ==================== Checkout ==================== -->
     <string name="checkout_title">Checkout</string>
     <string name="shipping_address">Shipping Address</string>
     <string name="change_text">Change</string>
@@ -46,10 +57,13 @@
     <!-- بيانات وهمية مؤقتة (تجريبية) -->
     <string name="default_full_address">123 Main Street, Gaza City\nPalestine\n+970 59 123 4567</string>
 
+    <!-- ==================== Order Success ==================== -->
     <string name="order_success_title">Order Placed Successfully!</string>
     <string name="order_success_subtitle">Thank you for shopping with us.\nYour order has been placed successfully.</string>
     <string name="continue_shopping_btn">Continue Shopping</string>
     <string name="view_orders_btn">View My Orders</string>
+
+    <!-- ==================== My Orders ==================== -->
     <string name="my_orders_title">My Orders</string>
     <string name="all_orders_tab">All Orders</string>
     <string name="processing_tab">Processing</string>
@@ -58,13 +72,14 @@
     <string name="cancelled_tab">Cancelled</string>
     <string name="view_details_text">View Details</string>
 
+    <!-- ==================== My Addresses ==================== -->
     <string name="my_addresses_title">My Addresses</string>
     <string name="add_new_text">+ Add New</string>
     <string name="default_badge">Default</string>
     <string name="edit_text">Edit</string>
     <string name="delete_text">Delete</string>
 
-    <!-- Add Address Screen -->
+    <!-- ==================== Add Address ==================== -->
     <string name="add_address_title">Add New Address</string>
     <string name="address_label_label">Label</string>
     <string name="full_name_label">Full Name</string>
@@ -77,12 +92,64 @@
     <string name="label_work">Work</string>
     <string name="label_other">Other</string>
 
-    <!-- Bottom Nav -->
+    <!-- ==================== Bottom Nav ==================== -->
     <string name="home">Home</string>
     <string name="categories">Categories</string>
     <string name="cart">Cart</string>
     <string name="favorites">Favorites</string>
     <string name="profile">Profile</string>
 
+    <!-- ==================== Home Screen  ==================== -->
+    <string name="search_hint">Search products...</string>
+    <string name="featured_products">Featured Products</string>
+    <string name="see_all">See All</string>
+    <string name="mega_sale">MEGA SALE</string>
+    <string name="discount_title">Up to 30% Off</string>
+    <string name="discount_subtitle">On selected items</string>
+    <string name="shop_now">Shop Now</string>
+    <string name="banner_dots">● • • •</string>
+
+    <!-- ==================== Categories  ==================== -->
+    <string name="electronics">Electronics</string>
+    <string name="fashion">Fashion</string>
+    <string name="shoes">Shoes</string>
+    <string name="beauty">Beauty</string>
+    <string name="accessories">Accessories</string>
+
+    <!-- Category Items Count -->
+    <string name="fashion_items">120 items</string>
+    <string name="electronics_items">95 items</string>
+    <string name="shoes_items">80 items</string>
+    <string name="beauty_items">60 items</string>
+    <string name="accessories_items">75 items</string>
+    <string name="home_items">110 items</string>
+
+    <!-- ==================== Product Names  ==================== -->
+    <string name="iphone">iPhone 15</string>
+    <string name="headphone">Sony Headphones</string>
+    <string name="dress">Summer Dress</string>
+    <string name="sport_shoes">Sport Shoes</string>
+    <string name="beauty_product">Beauty Set</string>
+    <string name="sunglasses">Sunglasses</string>
+
+    <!-- Prices -->
+    <string name="iphone_price">$999.00</string>
+    <string name="headphone_price">$199.00</string>
+    <string name="dress_price">$45.00</string>
+    <string name="shoes_price">$60.00</string>
+    <string name="beauty_price">$29.00</string>
+    <string name="sunglasses_price">$35.00</string>
+
+    <!-- Ratings -->
+    <string name="iphone_rating">4.8</string>
+    <string name="headphone_rating">4.6</string>
+    <string name="dress_rating">4.6</string>
+    <string name="shoes_rating">4.5</string>
+    <string name="beauty_rating">4.6</string>
+    <string name="sunglasses_rating">4.7</string>
+
+    <!-- ==================== Placeholder  ==================== -->
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>
