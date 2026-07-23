@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FinalProject">
         <activity
+            android:name=".activities.FavoriteActivity"
+            android:exported="false" />
+        <activity
             android:name=".activities.AccessoriesActivity"
             android:exported="false" />
         <activity
@@ -38,7 +41,6 @@
         <activity
             android:name=".activities.CartActivity"
             android:exported="false" />
-
         <activity
             android:name=".activities.HelpSupportActivity"
             android:exported="false" />

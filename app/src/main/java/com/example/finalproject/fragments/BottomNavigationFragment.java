@@ -14,9 +14,12 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.finalproject.activities.CartActivity;
 import com.example.finalproject.activities.CategoriesActivity;
+import com.example.finalproject.activities.FavoriteActivity;
 import com.example.finalproject.activities.HomeScreenActivity;
 import com.example.finalproject.R;
+import com.example.finalproject.activities.ProfileScreen;
 
 public class BottomNavigationFragment extends Fragment {
 
@@ -117,17 +120,17 @@ public class BottomNavigationFragment extends Fragment {
         navCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View clickedView) {
-//
+
                 navCart.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View clickedView) {
 
-//                        Intent intent = new Intent(
-//                                requireContext(),
-//                                CartActivity.class
-//                        );
-//
-//                        startActivity(intent);
+                        Intent intent = new Intent(
+                                requireContext(),
+                                CartActivity.class
+                        );
+
+                        startActivity(intent);
                     }
                 });
             }
@@ -138,12 +141,12 @@ public class BottomNavigationFragment extends Fragment {
             @Override
             public void onClick(View clickedView) {
 
-//                Intent intent = new Intent(
-//                        requireContext(),
-//                        FavoriteActivity.class
-//                );
-//
-//                startActivity(intent);
+               Intent intent = new Intent(
+                        requireContext(),
+                        FavoriteActivity.class
+                );
+
+                startActivity(intent);
             }
         });
 
@@ -151,13 +154,13 @@ public class BottomNavigationFragment extends Fragment {
         navProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View clickedView) {
-//
-//                Intent intent = new Intent(
-//                        requireContext(),
-//                        ProfileScreen.class
-//                );
-//
-//                startActivity(intent);
+
+                Intent intent = new Intent(
+                        requireContext(),
+                        ProfileScreen.class
+              );
+
+                startActivity(intent);
             }
         });
 
@@ -185,21 +188,20 @@ public class BottomNavigationFragment extends Fragment {
     }
 
     private void highlightCurrentPage() {
-
-        int purpleColor = ContextCompat.getColor(
-                requireContext(),
-                R.color.purple_primary
-        );
+        int purpleColor = ContextCompat.getColor(requireContext(), R.color.purple_primary);
 
         if (requireActivity() instanceof HomeScreenActivity) {
-
             ivHome.setColorFilter(purpleColor);
             tvHome.setTextColor(purpleColor);
-
-        } else {
-
+        } else if (requireActivity() instanceof CategoriesActivity) {
             ivCategories.setColorFilter(purpleColor);
             tvCategories.setTextColor(purpleColor);
+        } else if (requireActivity() instanceof CartActivity) {
+            ivCart.setColorFilter(purpleColor);
+            tvCart.setTextColor(purpleColor);
+        } else if (requireActivity() instanceof ProfileScreen) {
+            ivProfile.setColorFilter(purpleColor);
+            tvProfile.setTextColor(purpleColor);
         }
     }
 }

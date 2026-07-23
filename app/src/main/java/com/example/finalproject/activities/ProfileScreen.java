@@ -5,12 +5,10 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import com.example.finalproject.R;
 import com.example.finalproject.utils.SessionManager;
@@ -25,7 +23,7 @@ public class ProfileScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile_screen);
 
-        sessionManager = new SessionManager(this);
+        sessionManager = new SessionManager(getApplicationContext());
 
         tvUserName = findViewById(R.id.tvUserName);
         tvUserEmail = findViewById(R.id.tvUserEmail);
@@ -85,60 +83,11 @@ public class ProfileScreen extends AppCompatActivity {
                 showLogoutDialog();
             }
         });
-
-        setupBottomNav();
     }
 
     private void displayUserData() {
         tvUserName.setText(sessionManager.getFullName());
         tvUserEmail.setText(sessionManager.getEmail());
-    }
-
-    private void setupBottomNav() {
-        View bottomNavView = findViewById(R.id.bottomNav);
-
-        LinearLayout navHome = bottomNavView.findViewById(R.id.nav_home);
-        LinearLayout navCategories = bottomNavView.findViewById(R.id.nav_categories);
-        LinearLayout navCart = bottomNavView.findViewById(R.id.nav_cart);
-        LinearLayout navFavorites = bottomNavView.findViewById(R.id.nav_favorites);
-
-        ImageView ivProfile = bottomNavView.findViewById(R.id.iv_profile);
-        TextView tvProfile = bottomNavView.findViewById(R.id.tv_profile);
-
-        // تلوين تبويب Profile بنفسجي لأننا حالياً بهذه الصفحة
-        ivProfile.setColorFilter(ContextCompat.getColor(this, R.color.purple_primary));
-        tvProfile.setTextColor(ContextCompat.getColor(this, R.color.purple_primary));
-
-        navHome.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(ProfileScreen.this, HomeScreenActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        navCategories.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // TODO: وصلي بصفحة Categories لما تصمميها
-            }
-        });
-
-        navCart.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(ProfileScreen.this, CartActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        navFavorites.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // TODO: وصلي بصفحة Favorites لما تصمميها
-            }
-        });
     }
 
     private void showLogoutDialog() {
