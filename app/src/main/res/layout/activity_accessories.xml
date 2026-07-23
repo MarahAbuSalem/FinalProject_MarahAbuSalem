@@ -97,7 +97,7 @@
 
     <fragment
         android:id="@+id/bottomNavigationFragment"
-        android:name="com.example.homeactivity.fragments.BottomNavigationFragment"
+        android:name="com.example.finalproject.fragments.BottomNavigationFragment"
         android:layout_width="match_parent"
         android:layout_height="65dp"
         tools:layout="@layout/fragment_bottom_navigation" />
