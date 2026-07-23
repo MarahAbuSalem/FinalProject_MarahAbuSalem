@@ -6,7 +6,8 @@
     android:background="@color/product_bg"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="8dp"
+    android:layoutDirection="ltr">
 
     <ImageView
         android:id="@+id/image_category_item"

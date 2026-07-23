@@ -16,7 +16,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.finalproject.R;
 import com.example.finalproject.utils.SessionManager;
 
-public class Register extends AppCompatActivity {
+public class
+Register extends AppCompatActivity {
 
     private EditText etFullName, etEmail, etPassword, etConfirmPassword;
     private CheckBox cbTerms;

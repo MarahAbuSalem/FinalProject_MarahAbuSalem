@@ -77,7 +77,7 @@ public class Login extends AppCompatActivity {
 
                 Toast.makeText(getApplicationContext(), "Login successful!", Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(Login.this, ProfileScreen.class);
+                Intent intent = new Intent(Login.this, HomeScreenActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();

@@ -34,7 +34,7 @@ public class SplashScreen extends AppCompatActivity {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-                Intent i = new Intent(SplashScreen.this, MyAddressesActivity.class);
+                Intent i = new Intent(SplashScreen.this, Login.class);
                 startActivity(i);
                 finish();
             }

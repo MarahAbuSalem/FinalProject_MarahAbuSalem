@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white"
     android:layoutDirection="ltr">
 
@@ -108,19 +109,20 @@
     </HorizontalScrollView>
 
     <!-- شريط التنقل السفلي -->
-    <include
-        android:id="@+id/bottomNav"
-        layout="@layout/bottom_nav"
+    <fragment
+        android:id="@+id/bottomNavigationFragment"
+        android:name="com.example.finalproject.fragments.BottomNavigationFragment"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"/>
+        android:layout_height="65dp"
+        android:layout_alignParentBottom="true"
+        tools:layout="@layout/fragment_bottom_navigation"/>
 
     <ListView
         android:id="@+id/listViewOrders"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/tabsScroll"
-        android:layout_above="@id/bottomNav"
+        android:layout_above="@id/bottomNavigationFragment"
         android:divider="@null"
         android:dividerHeight="0dp"
         android:paddingStart="20dp"
