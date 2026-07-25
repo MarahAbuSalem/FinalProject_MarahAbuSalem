@@ -14,7 +14,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.e_commerceapp.models.Product;
+import com.example.finalproject.models.Product;
 import com.example.finalproject.R;
 
 public class ProductDetailsActivity extends AppCompatActivity {

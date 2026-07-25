@@ -6,12 +6,9 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.WindowDecorActionBar;
 
-import com.example.e_commerceapp.adapters.CartAdapter;
-import com.example.e_commerceapp.adapters.FavoriteAdapter;
-import com.example.e_commerceapp.models.CartItem;
-import com.example.e_commerceapp.models.Product;
+import com.example.finalproject.adapters.CartAdapter;
+import com.example.finalproject.models.CartItem;
 import com.example.finalproject.R;
 
 import java.util.ArrayList;

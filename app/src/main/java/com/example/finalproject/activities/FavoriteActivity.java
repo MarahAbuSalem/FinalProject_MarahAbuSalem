@@ -5,12 +5,9 @@ import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.example.e_commerceapp.adapters.FavoriteAdapter;
-import com.example.e_commerceapp.models.Product;
+import com.example.finalproject.models.Product;
+import com.example.finalproject.adapters.FavoriteAdapter;
 import com.example.finalproject.R;
 
 import java.util.ArrayList;

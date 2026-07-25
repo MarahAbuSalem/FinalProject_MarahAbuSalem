@@ -64,7 +64,7 @@ public class ProfileScreen extends AppCompatActivity {
         itemSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ProfileScreen.this, SettingsActivity.class);
+                Intent intent = new Intent(ProfileScreen.this, SettingActivity.class);
                 startActivity(intent);
             }
         });
@@ -72,7 +72,7 @@ public class ProfileScreen extends AppCompatActivity {
         itemHelp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ProfileScreen.this, HelpSupportActivity.class);
+                Intent intent = new Intent(ProfileScreen.this, HelpActivity.class);
                 startActivity(intent);
             }
         });

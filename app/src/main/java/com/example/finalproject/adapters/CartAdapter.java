@@ -9,7 +9,7 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.example.finalproject.ProductDetailsActivity;
+import com.example.finalproject.activities.ProductDetailsActivity;
 import com.example.finalproject.R;
 import com.example.finalproject.models.CartItem;
 
