@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- الألوان الأساسية -->
+    <!-- الألوان الأساسية والنصوص -->
     <color name="purple_primary">#6C5CE7</color>
     <color name="purple_dark">#5A4FCF</color>
     <color name="purple_light">#8E7CF3</color>
     <color name="white">#FFFFFF</color>
-    <color name="gray_text">#8A8A8E</color>
+    <color name="black">#1C1C1E</color>
     <color name="black_text">#1C1C1E</color>
+    <color name="gray_text">#8A8A8E</color>
     <color name="border_gray">#E0E0E0</color>
     <color name="hint_gray">#B0B0B5</color>
+    <color name="red">#FF3B30</color>
+    <color name="yellow">#F0DB08</color>
+    <color name="green">#25D366</color>
 
-    <!-- خلفيات فاتحة (Categories, Home) -->
+    <!-- الخلفيات العامة والمنتجات -->
+    <color name="product_bg">#F8F8F8</color>
     <color name="light_purple_bg">#F1EDFF</color>
     <color name="light_orange_bg">#FFF0DF</color>
     <color name="light_pink_bg">#FFEAF3</color>
     <color name="light_green_bg">#EEF8E8</color>
-    <color name="product_bg">#F8F8F8</color>
     <color name="star_yellow">#FFC107</color>
 
-    <!-- Categories Screen -->
+    <!-- شاشة التصنيفات (Categories Screen) -->
     <color name="screen_background">#FAFAFA</color>
     <color name="card_background">#FFFFFF</color>
     <color name="item_text">#333333</color>
