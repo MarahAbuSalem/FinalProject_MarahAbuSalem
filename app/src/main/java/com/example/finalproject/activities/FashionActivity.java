@@ -43,7 +43,7 @@ public class FashionActivity extends AppCompatActivity {
                         "Hoodie",
                         5,
                         45f,
-                        R.drawable.hoodie
+                        R.drawable.img_hoodie
                 )
         );
 

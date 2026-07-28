@@ -1,6 +1,7 @@
 package com.example.finalproject.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.example.finalproject.activities.ProductDetailsActivity;
 import com.example.finalproject.R;
 import com.example.finalproject.models.Shoes;
 
@@ -93,6 +95,24 @@ public class ShoesAdapter extends BaseAdapter {
         tvShoesRating.setText(
                 String.valueOf(shoes.getRating())
         );
+
+        root.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, ProductDetailsActivity.class);
+
+                // إرسال تفاصيل المنتج
+                intent.putExtra("product_name", shoesArrayList.get(position).getName());
+                intent.putExtra("product_price", shoesArrayList.get(position).getPrice());
+                intent.putExtra("product_image", shoesArrayList.get(position).getImage());
+                intent.putExtra("product_rating", shoesArrayList.get(position).getRating());
+
+                // إرسال اسم التصنيف
+                intent.putExtra("category_name", "Shoes");
+
+                context.startActivity(intent);
+            }
+        });
 
         return root;
     }

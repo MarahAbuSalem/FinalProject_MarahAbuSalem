@@ -6,6 +6,7 @@
     android:orientation="horizontal"
     android:background="@color/white"
     android:padding="12dp"
+    android:layoutDirection="ltr"
     >
     <ImageView
         android:id="@+id/iv_product_image"
@@ -61,7 +62,7 @@
                 android:layout_width="11dp"
                 android:layout_height="16dp"
                 android:layout_marginRight="4dp"
-                android:src="@drawable/ic_star"
+                android:src="@drawable/ic_star_png"
                 app:tint="@color/yellow" />
             <TextView
                 android:id="@+id/tv_product_rating"

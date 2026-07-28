@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:text="Foundation"
-            android:textColor="@color/black_text"
+            android:textColor="@color/black"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="$18.00"
-            android:textColor="@color/black_text"
+            android:textColor="@color/black"
             android:textSize="13sp"
             android:textStyle="bold" />
 

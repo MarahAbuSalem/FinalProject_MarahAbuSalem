@@ -1,6 +1,7 @@
 package com.example.finalproject.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.example.finalproject.activities.ProductDetailsActivity;
 import com.example.finalproject.R;
 import com.example.finalproject.models.Home;
 
@@ -90,6 +92,23 @@ public class HomeAdapter extends BaseAdapter {
         tvHomeRating.setText(
                 String.valueOf(home.getRating())
         );
+        root.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, ProductDetailsActivity.class);
+
+                // إرسال تفاصيل المنتج
+                intent.putExtra("product_name", homeArrayList.get(position).getName());
+                intent.putExtra("product_price", homeArrayList.get(position).getPrice());
+                intent.putExtra("product_image", homeArrayList.get(position).getImage());
+                intent.putExtra("product_rating", homeArrayList.get(position).getRating());
+
+                // إرسال اسم التصنيف
+                intent.putExtra("category_name", "Home");
+
+                context.startActivity(intent);
+            }
+        });
 
         return root;
     }

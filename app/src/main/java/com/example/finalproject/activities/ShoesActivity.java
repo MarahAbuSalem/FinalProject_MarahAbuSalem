@@ -46,7 +46,7 @@ public class ShoesActivity extends AppCompatActivity {
                         "Nike Air Max 270",
                         5,
                         129f,
-                        R.drawable.shoe_nike_airmax_270
+                        R.drawable.img_nike_air_max_270
                 )
         );
 

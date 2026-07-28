@@ -90,7 +90,7 @@
                 android:layout_width="11dp"
                 android:layout_height="11dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_star" />
+                android:src="@drawable/ic_star_png" />
 
             <TextView
                 android:id="@+id/tv_fashion_rating"

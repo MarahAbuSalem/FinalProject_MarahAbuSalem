@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    tools:context=".activities.ProductDetailsActivity">
+    tools:context=".activities.ProductDetailsActivity"
+    android:layoutDirection="ltr">
     <RelativeLayout
         android:id="@+id/toolbar_details"
         android:layout_width="match_parent"
@@ -90,7 +91,7 @@
                         android:id="@+id/iv_star"
                         android:layout_width="16dp"
                         android:layout_height="16dp"
-                        android:src="@drawable/ic_star"
+                        android:src="@drawable/ic_star_png"
                         app:tint="@color/yellow"
                         android:layout_marginRight="4dp"/>
                     <TextView

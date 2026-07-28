@@ -1,5 +1,8 @@
 package com.example.finalproject.activities;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.GridView;
@@ -119,12 +122,12 @@ public class CategoriesActivity extends AppCompatActivity {
         imageTopCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-//                Intent intent = new Intent(
-//                        requireContext(),
-//                        CartActivity.class
-//                );
 //
+//                Intent intent = new Intent(
+//                        requireContext(),CartActivity.class
+//
+//           );
+
 //                startActivity(intent);
             }
         });

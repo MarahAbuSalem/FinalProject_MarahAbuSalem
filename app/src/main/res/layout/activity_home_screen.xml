@@ -45,7 +45,7 @@
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_notification" />
+                    android:src="@drawable/ic_notifications" />
 
             </LinearLayout>
 
@@ -488,7 +488,7 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:contentDescription="@null"
-                                android:src="@drawable/ic_star" />
+                                android:src="@drawable/ic_star_png" />
 
                             <TextView
                                 android:id="@+id/tv_product_iphone_rating"
@@ -559,7 +559,7 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:contentDescription="@null"
-                                android:src="@drawable/ic_star" />
+                                android:src="@drawable/ic_star_png" />
 
                             <TextView
                                 android:id="@+id/tv_product_headphone_rating"
@@ -630,7 +630,7 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:contentDescription="@null"
-                                android:src="@drawable/ic_star" />
+                                android:src="@drawable/ic_star_png" />
 
                             <TextView
                                 android:id="@+id/tv_product_sunglasses_rating"
@@ -712,7 +712,7 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:contentDescription="@null"
-                                android:src="@drawable/ic_star" />
+                                android:src="@drawable/ic_star_png" />
 
                             <TextView
                                 android:id="@+id/tv_product_dress_rating"
@@ -783,7 +783,7 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:contentDescription="@null"
-                                android:src="@drawable/ic_star" />
+                                android:src="@drawable/ic_star_png" />
 
                             <TextView
                                 android:id="@+id/tv_product_shoes_rating"
@@ -854,7 +854,7 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:contentDescription="@null"
-                                android:src="@drawable/ic_star" />
+                                android:src="@drawable/ic_star_png" />
 
                             <TextView
                                 android:id="@+id/tv_product_beauty_rating"

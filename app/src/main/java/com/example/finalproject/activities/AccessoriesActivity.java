@@ -45,7 +45,7 @@ public class AccessoriesActivity extends AppCompatActivity {
                         "Leather Bag",
                         5,
                         65f,
-                        R.drawable.bag
+                        R.drawable.img_elegant_shoulder_bag
                 )
         );
         accessoriesArrayList.add(

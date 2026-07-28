@@ -43,7 +43,7 @@ public class ElectronicsActivity extends AppCompatActivity {
                         "iPhone 15",
                         5,
                         999f,
-                        R.drawable.product_iphone
+                        R.drawable.img_iphone
                 )
         );
 

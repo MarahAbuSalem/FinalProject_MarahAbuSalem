@@ -199,6 +199,9 @@ public class BottomNavigationFragment extends Fragment {
         } else if (requireActivity() instanceof CartActivity) {
             ivCart.setColorFilter(purpleColor);
             tvCart.setTextColor(purpleColor);
+        } else if (requireActivity() instanceof FavoriteActivity) {
+            ivFavorites.setColorFilter(purpleColor);
+            tvFavorites.setTextColor(purpleColor);
         } else if (requireActivity() instanceof ProfileScreen) {
             ivProfile.setColorFilter(purpleColor);
             tvProfile.setTextColor(purpleColor);
