@@ -122,13 +122,11 @@ public class CategoriesActivity extends AppCompatActivity {
         imageTopCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-//
-//                Intent intent = new Intent(
-//                        requireContext(),CartActivity.class
-//
-//           );
 
-//                startActivity(intent);
+                Intent intent = new Intent(CategoriesActivity.this, CartActivity.class);
+                startActivity(intent);
+
+                startActivity(intent);
             }
         });
     }

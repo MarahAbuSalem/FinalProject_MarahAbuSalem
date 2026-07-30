@@ -168,6 +168,9 @@ public class CheckoutActivity extends AppCompatActivity {
                 // إنشاء الطلب الفعلي وحفظه
                 createAndSaveOrder();
 
+                // مسح السلة بعد نجاح الطلب مباشرة
+                com.example.finalproject.utils.CartManager.clearCart();
+
                 // الانتقال الفعلي لصفحة نجاح الطلب
                 Intent intent = new Intent(CheckoutActivity.this, OrderSuccessActivity.class);
                 startActivity(intent);
