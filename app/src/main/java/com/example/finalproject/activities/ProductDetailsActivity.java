@@ -350,6 +350,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
             Intent intent = new Intent(ProductDetailsActivity.this, CheckoutActivity.class);
             intent.putExtra("subtotal_price", subtotalAmount);
             intent.putExtra("shipping_price", shippingAmount);
+            intent.putExtra("item_count", quantity);
             startActivity(intent);
         });
     }
