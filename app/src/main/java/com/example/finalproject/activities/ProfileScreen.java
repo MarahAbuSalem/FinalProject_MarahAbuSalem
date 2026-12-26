@@ -11,11 +11,11 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
-import com.example.finalproject.utils.SessionManager;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class ProfileScreen extends AppCompatActivity {
 
-    private SessionManager sessionManager;
     private TextView tvUserName, tvUserEmail;
 
     @Override
@@ -23,7 +23,6 @@ public class ProfileScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile_screen);
 
-        sessionManager = new SessionManager(getApplicationContext());
 
         tvUserName = findViewById(R.id.tvUserName);
         tvUserEmail = findViewById(R.id.tvUserEmail);
@@ -86,8 +85,11 @@ public class ProfileScreen extends AppCompatActivity {
     }
 
     private void displayUserData() {
-        tvUserName.setText(sessionManager.getFullName());
-        tvUserEmail.setText(sessionManager.getEmail());
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user != null) {
+            tvUserName.setText(user.getDisplayName());
+            tvUserEmail.setText(user.getEmail());
+        }
     }
 
     private void showLogoutDialog() {
@@ -97,7 +99,7 @@ public class ProfileScreen extends AppCompatActivity {
                 .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        sessionManager.logout();
+                        FirebaseAuth.getInstance().signOut();
                         Intent intent = new Intent(ProfileScreen.this, Login.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);

@@ -17,7 +17,8 @@ import com.example.finalproject.models.Address;
 import com.example.finalproject.models.MyOrder;
 import com.example.finalproject.utils.AddressManager;
 import com.example.finalproject.utils.OrderManager;
-import com.example.finalproject.utils.SessionManager;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -40,7 +41,6 @@ public class CheckoutActivity extends AppCompatActivity {
     int itemCount = 1;
     String selectedPaymentMethod = "Cash on Delivery";
 
-    SessionManager sessionManager;
     AddressManager addressManager;
     OrderManager orderManager;
     Address currentAddress;
@@ -50,7 +50,6 @@ public class CheckoutActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_checkout);
 
-        sessionManager = new SessionManager(this);
         addressManager = new AddressManager(this);
         orderManager = new OrderManager(this);
 
@@ -108,7 +107,8 @@ public class CheckoutActivity extends AppCompatActivity {
             tvAddress.setText(currentAddress.getStreetAddress() + ", " + currentAddress.getCity());
             tvPhone.setText(currentAddress.getPhoneNumber());
         } else {
-            String userName = sessionManager.getFullName();
+            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+            String userName = user != null ? user.getDisplayName() : null;
             tvName.setText(userName != null && !userName.isEmpty() ? userName : "Guest User");
             tvAddress.setText("No address saved yet");
             tvPhone.setText("Add a phone number");

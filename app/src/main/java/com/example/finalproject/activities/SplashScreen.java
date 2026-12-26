@@ -1,6 +1,9 @@
 package com.example.finalproject.activities;
 
 
+import android.content.SharedPreferences;
+import androidx.appcompat.app.AppCompatDelegate;
+import com.google.firebase.auth.FirebaseAuth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -19,6 +22,10 @@ public class SplashScreen extends AppCompatActivity {
     TextView tvAppName,tvTagline;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // تطبيق الوضع الليلي المحفوظ
+        SharedPreferences prefs = getSharedPreferences("app_settings", MODE_PRIVATE);
+        boolean night = prefs.getBoolean("is_night_mode", false);
+        AppCompatDelegate.setDefaultNightMode(night ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash_screen);
@@ -34,7 +41,12 @@ public class SplashScreen extends AppCompatActivity {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-                Intent i = new Intent(SplashScreen.this, Login.class);
+                Intent i;
+                if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+                    i = new Intent(SplashScreen.this, HomeScreenActivity.class);
+                } else {
+                    i = new Intent(SplashScreen.this, Login.class);
+                }
                 startActivity(i);
                 finish();
             }

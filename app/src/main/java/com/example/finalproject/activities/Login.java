@@ -1,5 +1,9 @@
 package com.example.finalproject.activities;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -14,19 +18,18 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
-import com.example.finalproject.utils.SessionManager;
 
 public class Login extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
-    private SessionManager sessionManager;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        sessionManager = new SessionManager(this);
+        mAuth = FirebaseAuth.getInstance();
 
         ImageView btnBack = findViewById(R.id.btnBack);
         TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
@@ -68,19 +71,23 @@ public class Login extends AppCompatActivity {
                     return;
                 }
 
-                if (!sessionManager.checkLogin(email, password)) {
-                    Toast.makeText(getApplicationContext(), "Incorrect email or password", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                sessionManager.setLoggedIn(true);
-
-                Toast.makeText(getApplicationContext(), "Login successful!", Toast.LENGTH_SHORT).show();
-
-                Intent intent = new Intent(Login.this, HomeScreenActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                btnLogin.setEnabled(false);
+                mAuth.signInWithEmailAndPassword(email, password)
+                        .addOnCompleteListener(Login.this, new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(Task<AuthResult> task) {
+                                btnLogin.setEnabled(true);
+                                if (!task.isSuccessful()) {
+                                    Toast.makeText(Login.this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                                    return;
+                                }
+                                Toast.makeText(Login.this, "Login successful!", Toast.LENGTH_SHORT).show();
+                                Intent intent = new Intent(Login.this, HomeScreenActivity.class);
+                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                startActivity(intent);
+                                finish();
+                            }
+                        });
             }
         });
 

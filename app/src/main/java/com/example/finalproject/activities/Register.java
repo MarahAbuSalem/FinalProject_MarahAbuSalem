@@ -1,5 +1,10 @@
 package com.example.finalproject.activities;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.UserProfileChangeRequest;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -14,21 +19,20 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
-import com.example.finalproject.utils.SessionManager;
 
 public class
 Register extends AppCompatActivity {
 
     private EditText etFullName, etEmail, etPassword, etConfirmPassword;
     private CheckBox cbTerms;
-    private SessionManager sessionManager;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
-        sessionManager = new SessionManager(this);
+        mAuth = FirebaseAuth.getInstance();
 
         ImageView btnBack = findViewById(R.id.btnBack);
         TextView tvTermsLink = findViewById(R.id.tvTermsLink);
@@ -88,13 +92,19 @@ Register extends AppCompatActivity {
                     return;
                 }
 
-                sessionManager.saveUser(name, email, password);
-
-                Toast.makeText(getApplicationContext(), "Account created successfully!", Toast.LENGTH_SHORT).show();
-
-                Intent intent = new Intent(Register.this, Login.class);
-                startActivity(intent);
-                finish();
+                btnRegister.setEnabled(false);
+                mAuth.createUserWithEmailAndPassword(email, password)
+                        .addOnCompleteListener(Register.this, new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(Task<AuthResult> task) {
+                                if (!task.isSuccessful()) {
+                                    btnRegister.setEnabled(true);
+                                    Toast.makeText(Register.this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                                    return;
+                                }
+                                saveName(name);
+                            }
+                        });
             }
         });
 
@@ -106,5 +116,22 @@ Register extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    // حفظ اسم المستخدم داخل حسابه في Firebase
+    private void saveName(String name) {
+        UserProfileChangeRequest request = new UserProfileChangeRequest.Builder()
+                .setDisplayName(name)
+                .build();
+        mAuth.getCurrentUser().updateProfile(request)
+                .addOnCompleteListener(this, new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(Task<Void> task) {
+                        mAuth.signOut();
+                        Toast.makeText(Register.this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(Register.this, Login.class));
+                        finish();
+                    }
+                });
     }
 }

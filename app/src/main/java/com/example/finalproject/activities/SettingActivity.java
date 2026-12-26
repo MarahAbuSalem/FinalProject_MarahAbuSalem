@@ -1,5 +1,6 @@
 package com.example.finalproject.activities;
 
+import com.google.firebase.auth.FirebaseAuth;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -120,9 +121,8 @@ public class SettingActivity extends AppCompatActivity {
 
     // --- تنفيذ عملية تسجيل الخروج بنجاح ---
     private void performLogout() {
-        // 1. مسح بيانات الجلسة والمستخدم المحفوظة (إن وجدت)
-        SharedPreferences userPrefs = getSharedPreferences("UserSession", Context.MODE_PRIVATE);
-        userPrefs.edit().clear().apply();
+        // 1. تسجيل الخروج من Firebase
+        FirebaseAuth.getInstance().signOut();
 
         // 2. التوجيه لصفحة تسجيل الدخول وإغلاق باقي الشاشات
         Intent intent = new Intent(SettingActivity.this, Login.class);
