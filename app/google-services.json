@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "701441343761",
-    "project_id": "fir-firstproject-b8ac1",
-    "storage_bucket": "fir-firstproject-b8ac1.firebasestorage.app"
+    "project_number": "699099188255",
+    "project_id": "novamart-da70e",
+    "storage_bucket": "novamart-da70e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:701441343761:android:84e61d6b4af9c9d0520cb0",
+        "mobilesdk_app_id": "1:699099188255:android:d9f43d6770aefdbe45d92a",
         "android_client_info": {
           "package_name": "com.example.finalproject"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDpLwVq81cfBo9rKc6MvhS9Eur7rh2GKy0"
+          "current_key": "AIzaSyCPFaqub_e4y1P9YFly0Lfn3UkY9bUD648"
         }
       ],
       "services": {
