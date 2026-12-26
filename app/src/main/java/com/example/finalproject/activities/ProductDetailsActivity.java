@@ -12,6 +12,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Locale;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -126,7 +127,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
             if (dPrice == 0.0) {
                 dPrice = intent.getFloatExtra("product_price", 0.0f);
             }
-            return String.format("$%.2f", dPrice);
+            return String.format(Locale.US, "$%.2f", dPrice);
         }
 
         return "$0.00";

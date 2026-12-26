@@ -7,6 +7,7 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -125,9 +126,9 @@ public class CartActivity extends AppCompatActivity {
         if (subtotalPrice > 0) {
             double totalPrice = subtotalPrice + shippingFee;
 
-            if (tvSubtotal != null) tvSubtotal.setText(String.format("$%.2f", subtotalPrice));
-            if (tvShipping != null) tvShipping.setText(String.format("$%.2f", shippingFee));
-            if (tvTotal != null) tvTotal.setText(String.format("$%.2f", totalPrice));
+            if (tvSubtotal != null) tvSubtotal.setText(String.format(Locale.US, "$%.2f", subtotalPrice));
+            if (tvShipping != null) tvShipping.setText(String.format(Locale.US, "$%.2f", shippingFee));
+            if (tvTotal != null) tvTotal.setText(String.format(Locale.US, "$%.2f", totalPrice));
         } else {
             if (tvSubtotal != null) tvSubtotal.setText("$0.00");
             if (tvShipping != null) tvShipping.setText("$0.00");

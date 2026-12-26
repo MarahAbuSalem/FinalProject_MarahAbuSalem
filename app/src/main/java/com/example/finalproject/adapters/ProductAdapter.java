@@ -1,14 +1,16 @@
 package com.example.finalproject.adapters;
 
-import android.content.Context;
+import android.app.Activity;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.finalproject.R;
@@ -18,80 +20,78 @@ import com.example.finalproject.utils.FavoriteManager;
 
 import java.util.ArrayList;
 
-public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
+public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolderClass> {
 
-    private Context context;
-    private ArrayList<Product> products;
+    ArrayList<Product> arrayList;
+    Activity activity;
 
-    public ProductAdapter(Context context, ArrayList<Product> products) {
-        this.context = context;
-        this.products = products;
+    public ProductAdapter(ArrayList<Product> arrayList, Activity activity) {
+        this.arrayList = arrayList;
+        this.activity = activity;
     }
 
-    public static class ProductViewHolder extends RecyclerView.ViewHolder {
-        ImageView image;
-        ImageView favorite;
-        TextView name;
-        TextView price;
-        TextView rating;
-
-        public ProductViewHolder(View itemView) {
-            super(itemView);
-            image = itemView.findViewById(R.id.image_fashion_item);
-            favorite = itemView.findViewById(R.id.image_fashion_favorite);
-            name = itemView.findViewById(R.id.tv_fashion_name);
-            price = itemView.findViewById(R.id.tv_fashion_price);
-            rating = itemView.findViewById(R.id.tv_fashion_rating);
-        }
+    @NonNull
+    @Override
+    public ProductAdapter.ViewHolderClass onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View viewItem = LayoutInflater.from(parent.getContext()).inflate(R.layout.fashion_item_design,parent,false);
+        return new ViewHolderClass(viewItem);
     }
 
     @Override
-    public ProductViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context)
-                .inflate(R.layout.fashion_item_design, parent, false);
-        return new ProductViewHolder(view);
-    }
+    public void onBindViewHolder(@NonNull ProductAdapter.ViewHolderClass holder, int position) {
+        final Product product = arrayList.get(position);
+        final int image = product.getImageResId(activity);
 
-    @Override
-    public void onBindViewHolder(ProductViewHolder holder, int position) {
-        final Product product = products.get(position);
-        final int imageResId = product.getImageResId(context);
+        holder.img_product.setImageResource(image);
+        holder.name_product.setText(product.getName());
+        holder.price_product.setText("$" + product.getPrice());
+        holder.rating_product.setText(String.valueOf(product.getRating()));
+        // RecyclerView يعيد استخدام العناصر، لذلك نرجع القلب لشكله الأصلي
+        holder.fav_product.setImageResource(R.drawable.ic_favorite);
 
-        holder.image.setImageResource(imageResId);
-        holder.name.setText(product.getName());
-        holder.price.setText("$" + product.getPrice());
-        holder.rating.setText(String.valueOf(product.getRating()));
-
-        // إعادة القلب لشكله الأصلي لأن RecyclerView يعيد استخدام العناصر
-        holder.favorite.setImageResource(R.drawable.ic_favorite);
-
-        holder.favorite.setOnClickListener(new View.OnClickListener() {
+        holder.fav_product.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 ((ImageView) v).setImageResource(R.drawable.ic_favorite_red);
-                product.setImage(imageResId);
+                product.setImage(image);
                 FavoriteManager.addToFavorites(product);
-                Toast.makeText(context, "Added to Favorites", Toast.LENGTH_SHORT).show();
+                Toast.makeText(activity, "Added to Favorites", Toast.LENGTH_SHORT).show();
             }
         });
 
-        holder.itemView.setOnClickListener(new View.OnClickListener() {
+        holder.linear_product.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(context, ProductDetailsActivity.class);
-                intent.putExtra("product_id", product.getId());
-                intent.putExtra("product_name", product.getName());
-                intent.putExtra("product_price", product.getPrice());
-                intent.putExtra("product_image", imageResId);
-                intent.putExtra("product_rating", product.getRating());
-                intent.putExtra("category_name", product.getCategory());
-                context.startActivity(intent);
+                Intent i = new Intent(activity, ProductDetailsActivity.class);
+                i.putExtra("product_id", product.getId());
+                i.putExtra("product_name", product.getName());
+                i.putExtra("product_price", product.getPrice());
+                i.putExtra("product_image", image);
+                i.putExtra("product_rating", product.getRating());
+                i.putExtra("category_name", product.getCategory());
+                activity.startActivity(i);
             }
         });
     }
 
     @Override
     public int getItemCount() {
-        return products.size();
+        return arrayList.size();
+    }
+
+    public class ViewHolderClass extends RecyclerView.ViewHolder {
+        public ImageView img_product, fav_product;
+        public TextView name_product, price_product, rating_product;
+        public LinearLayout linear_product;
+
+        public ViewHolderClass(@NonNull View itemView) {
+            super(itemView);
+            img_product = itemView.findViewById(R.id.image_fashion_item);
+            fav_product = itemView.findViewById(R.id.image_fashion_favorite);
+            name_product = itemView.findViewById(R.id.tv_fashion_name);
+            price_product = itemView.findViewById(R.id.tv_fashion_price);
+            rating_product = itemView.findViewById(R.id.tv_fashion_rating);
+            linear_product = itemView.findViewById(R.id.linear_product);
+        }
     }
 }

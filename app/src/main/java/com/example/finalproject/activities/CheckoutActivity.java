@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -93,9 +94,9 @@ public class CheckoutActivity extends AppCompatActivity {
 
         total = subtotal + shipping;
 
-        tvSubtotal.setText(String.format("$%.2f", subtotal));
-        tvShipping.setText(String.format("$%.2f", shipping));
-        tvTotal.setText(String.format("$%.2f", total));
+        tvSubtotal.setText(String.format(Locale.US,"$%.2f", subtotal));
+        tvShipping.setText(String.format(Locale.US,"$%.2f", shipping));
+        tvTotal.setText(String.format(Locale.US,"$%.2f", total));
     }
 
     // عرض بيانات المستخدم والعنوان الحقيقية بدل النصوص الثابتة
