@@ -1,238 +1,130 @@
 package com.example.finalproject.activities;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.ListView;
-import android.widget.TextView;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-
-import com.example.finalproject.R;
-import com.example.finalproject.adapters.ShoesAdapter;
-import com.example.finalproject.models.Shoes;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.finalproject.R;
+import com.example.finalproject.adapters.ProductAdapter;
+import com.example.finalproject.models.Product;
+
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.ArrayList;
 
 public class ShoesActivity extends AppCompatActivity {
-
-    ListView listShoes;
-
-    ImageView imageShoesBack;
-    ImageView ivCategories;
-    ImageView imageShoesSearch;
-    ImageView imageShoesFilter;
-
-    TextView tvCategories;
-
-    ArrayList<Shoes> shoesArrayList;
-    ArrayList<Shoes> originalShoesList;
-
-    ShoesAdapter shoesAdapter;
+    RecyclerView rv;
+    ArrayList<Product> products;
+    ArrayList<Product> originalProducts;
+    ProductAdapter productAdapter;
+    ImageView imageShoesBack, imageShoesSearch, imageShoesFilter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_shoes);
 
-        // ربط عناصر الصفحة
-        listShoes = findViewById(R.id.listShoes);
+        rv = findViewById(R.id.rv);
         imageShoesBack = findViewById(R.id.imageShoesBack);
         imageShoesSearch = findViewById(R.id.imageShoesSearch);
         imageShoesFilter = findViewById(R.id.imageShoesFilter);
 
-        shoesArrayList = new ArrayList<>();
-        originalShoesList = new ArrayList<>();
+        products = new ArrayList<>();
+        products.add(new Product(601,"Nike Air Max 270",129,5,"img_nike_air_max_270","Shoes"));
+        products.add(new Product(602,"Sport Boot",109,5,"sport_boot","Shoes"));
+        products.add(new Product(603,"Converse Chuck Taylor",65,4,"product_shoes","Shoes"));
+        products.add(new Product(604,"Black High Heels",85,5,"high_heels","Shoes"));
+        products.add(new Product(605,"Red Heels",75,4,"red_heels","Shoes"));
+        products.add(new Product(606,"Premium Slipper",55,5,"premium_slipper","Shoes"));
+        products.add(new Product(607,"Ankle Boot",95,4,"ankle_boot","Shoes"));
+        originalProducts = new ArrayList<>(products);
 
-
-        shoesArrayList.add(
-                new Shoes(
-                        1,
-                        "Nike Air Max 270",
-                        5,
-                        129f,
-                        R.drawable.img_nike_air_max_270
-                )
-        );
-
-
-        shoesArrayList.add(
-                new Shoes(
-                        2,
-                        "Sport Boot",
-                        5,
-                        109f,
-                        R.drawable.sport_boot
-                )
-        );
-
-        shoesArrayList.add(
-                new Shoes(
-                        3,
-                        "Converse Chuck Taylor",
-                        4,
-                        65f,
-                        R.drawable.product_shoes
-                )
-        );
-
-
-        shoesArrayList.add(
-                new Shoes(
-                        4,
-                        "Black High Heels",
-                        5,
-                        85f,
-                        R.drawable.high_heels
-                )
-        );
-
-
-        shoesArrayList.add(
-                new Shoes(
-                        5,
-                        "Red Heels",
-                        4,
-                        75f,
-                        R.drawable.red_heels
-                )
-        );
-
-
-        shoesArrayList.add(
-                new Shoes(
-                        6,
-                        "Premium Slipper",
-                        5,
-                        55f,
-                        R.drawable.premium_slipper
-                )
-        );
-
-
-        shoesArrayList.add(
-                new Shoes(
-                        7,
-                        "Ankle Boot",
-                        4,
-                        95f,
-                        R.drawable.ankle_boot
-                )
-        );
-        originalShoesList.addAll(shoesArrayList);
-
-
-        shoesAdapter = new ShoesAdapter(
-                ShoesActivity.this,
-                shoesArrayList
-        );
-
-        listShoes.setAdapter(shoesAdapter);
+        productAdapter = new ProductAdapter(products, ShoesActivity.this);
+        rv.setLayoutManager(new LinearLayoutManager(ShoesActivity.this,RecyclerView.VERTICAL,false));
+        rv.setAdapter(productAdapter);
 
         imageShoesBack.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-
+            public void onClick(View v) {
                 finish();
             }
         });
+
         imageShoesFilter.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-
-                new AlertDialog.Builder(ShoesActivity.this)
-                        .setTitle("Filter")
-                        .setItems(new String[]{
-                                "All",
-                                "Price: Low to High",
-                                "Price: High to Low"
-                        }, (dialog, which) -> {
-
-                            if (which == 0) {
-
-                                shoesArrayList.clear();
-                                shoesArrayList.addAll(originalShoesList);
-                                shoesAdapter.notifyDataSetChanged();
-
-                            } else if (which == 1) {
-
-                                Collections.sort(
-                                        shoesArrayList,
-                                        Comparator.comparing(Shoes::getPrice)
-                                );
-
-                                shoesAdapter.notifyDataSetChanged();
-
-                            } else {
-
-                                Collections.sort(
-                                        shoesArrayList,
-                                        (s1, s2) -> Float.compare(s2.getPrice(), s1.getPrice())
-                                );
-
-                                shoesAdapter.notifyDataSetChanged();
-
-                            }
-
-                        })
-                        .show();
-
+            public void onClick(View v) {
+                showFilterDialog();
             }
         });
+
         imageShoesSearch.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-
-                EditText editText = new EditText(ShoesActivity.this);
-
-                new AlertDialog.Builder(ShoesActivity.this)
-                        .setTitle("Search Product")
-                        .setView(editText)
-
-                        .setPositiveButton("Search", (dialog, which) -> {
-
-                            String searchText = editText.getText().toString().trim();
-
-                            ArrayList<Shoes> searchList = new ArrayList<>();
-
-                            for (Shoes item : originalShoesList) {
-
-                                if (item.getName().toLowerCase()
-                                        .contains(searchText.toLowerCase())) {
-
-                                    searchList.add(item);
-                                }
-                            }
-
-                            if (searchList.isEmpty()) {
-
-                                Toast.makeText(
-                                        ShoesActivity.this,
-                                        "No products found",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                            } else {
-
-                                shoesArrayList.clear();
-                                shoesArrayList.addAll(searchList);
-                                shoesAdapter.notifyDataSetChanged();
-                            }
-
-                        })
-
-                        .setNegativeButton("Cancel", null)
-                        .show();
-
+            public void onClick(View v) {
+                showSearchDialog();
             }
         });
+    }
+
+    private void showFilterDialog() {
+        String[] options = {"All", "Price: Low to High", "Price: High to Low"};
+        new AlertDialog.Builder(this)
+                .setTitle("Filter")
+                .setItems(options, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            products.clear();
+                            products.addAll(originalProducts);
+                        } else {
+                            Collections.sort(products, new Comparator<Product>() {
+                                @Override
+                                public int compare(Product a, Product b) {
+                                    return Double.compare(a.getPrice(), b.getPrice());
+                                }
+                            });
+                            if (which == 2) {
+                                Collections.reverse(products);
+                            }
+                        }
+                        productAdapter.notifyDataSetChanged();
+                    }
+                })
+                .show();
+    }
+
+    private void showSearchDialog() {
+        final EditText editText = new EditText(this);
+        new AlertDialog.Builder(this)
+                .setTitle("Search Product")
+                .setView(editText)
+                .setPositiveButton("Search", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String text = editText.getText().toString().trim().toLowerCase();
+                        ArrayList<Product> result = new ArrayList<>();
+                        for (Product product : originalProducts) {
+                            if (product.getName().toLowerCase().contains(text)) {
+                                result.add(product);
+                            }
+                        }
+                        if (result.isEmpty()) {
+                            Toast.makeText(ShoesActivity.this, "No products found", Toast.LENGTH_SHORT).show();
+                        } else {
+                            products.clear();
+                            products.addAll(result);
+                            productAdapter.notifyDataSetChanged();
+                        }
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

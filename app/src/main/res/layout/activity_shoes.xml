@@ -88,13 +88,11 @@
 
     </LinearLayout>
 
-    <ListView
-        android:id="@+id/listShoes"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="2dp"
         android:paddingStart="4dp"
         android:paddingEnd="4dp"
         android:scrollbars="none" />
