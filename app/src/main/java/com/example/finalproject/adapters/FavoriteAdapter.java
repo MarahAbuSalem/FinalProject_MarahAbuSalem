@@ -46,7 +46,7 @@ public class FavoriteAdapter extends BaseAdapter {
 
         product_img.setImageResource(productArrayList.get(position).getImage());
         product_name.setText(productArrayList.get(position).getName());
-        product_price.setText(productArrayList.get(position).getPrice()+"");
+        product_price.setText("$" + productArrayList.get(position).getPrice());
         product_rating.setText(productArrayList.get(position).getRating()+"");
 
         if(btn_fav != null){
