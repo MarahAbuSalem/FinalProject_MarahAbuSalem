@@ -28,6 +28,13 @@ public class AddressManager {
         // نجيب عدد العناوين المحفوظة حالياً
         int count = prefs.getInt(KEY_ADDRESS_COUNT, 0);
 
+        // إذا كان الجديد افتراضياً، نلغي الافتراضي عن السابقين
+        if (address.isDefault()) {
+            for (int i = 0; i < count; i++) {
+                editor.putBoolean("address_" + i + "_isDefault", false);
+            }
+        }
+
         // نخزن كل معلومة من العنوان الجديد برقم خاص فيها
         editor.putInt("address_" + count + "_id", address.getId());
         editor.putString("address_" + count + "_label", address.getLabel());
@@ -106,6 +113,9 @@ public class AddressManager {
             if (address.getId() == updatedAddress.getId()) {
                 updatedList.add(updatedAddress); // نستبدل القديم بالجديد
             } else {
+                if (updatedAddress.isDefault()) {
+                    address.setDefault(false);
+                }
                 updatedList.add(address);
             }
         }
