@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.example.finalproject.models.Address;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 
@@ -17,7 +18,8 @@ public class AddressManager {
     private SharedPreferences.Editor editor;
 
     public AddressManager(Context context) {
-        prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        prefs = context.getSharedPreferences(PREF_NAME + "_" + uid, Context.MODE_PRIVATE);
         editor = prefs.edit();
     }
 
