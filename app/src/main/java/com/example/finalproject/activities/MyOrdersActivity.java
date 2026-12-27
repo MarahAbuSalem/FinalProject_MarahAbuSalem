@@ -38,20 +38,21 @@ public class MyOrdersActivity extends AppCompatActivity {
                 finish();
             }
         });
-
-        loadOrders();
     }
 
     // جلب الطلبات الحقيقية المخزنة فعلياً وعرضها بالقائمة
     private void loadOrders() {
-        orderList = orderManager.getAllOrders();
-
-        if (orderList.isEmpty()) {
-            Toast.makeText(this, "No orders yet. Start shopping!", Toast.LENGTH_SHORT).show();
-        }
-
-        adapter = new MyOrderAdapter(this, orderList);
-        listViewOrders.setAdapter(adapter);
+        orderManager.getAllOrders(new OrderManager.OrdersCallback() {
+            @Override
+            public void onOrdersLoaded(ArrayList<MyOrder> orders) {
+                orderList = orders;
+                if (orderList.isEmpty()) {
+                    Toast.makeText(MyOrdersActivity.this, "No orders yet. Start shopping!", Toast.LENGTH_SHORT).show();
+                }
+                adapter = new MyOrderAdapter(MyOrdersActivity.this, orderList);
+                listViewOrders.setAdapter(adapter);
+            }
+        });
     }
 
     @Override
