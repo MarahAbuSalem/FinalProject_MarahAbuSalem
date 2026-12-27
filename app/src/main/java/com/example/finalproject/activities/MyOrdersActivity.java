@@ -1,9 +1,11 @@
 package com.example.finalproject.activities;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,9 +20,12 @@ import java.util.ArrayList;
 public class MyOrdersActivity extends AppCompatActivity {
 
     private ListView listViewOrders;
-    private ArrayList<MyOrder> orderList;
+    private ArrayList<MyOrder> allOrders = new ArrayList<>();
     private MyOrderAdapter adapter;
     private OrderManager orderManager;
+    private TextView[] tabs;
+    private String[] statuses = {"All", "Processing", "Shipped", "Delivered", "Cancelled"};
+    private int selectedTab = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +36,13 @@ public class MyOrdersActivity extends AppCompatActivity {
 
         ImageView btnBack = findViewById(R.id.btnBack);
         listViewOrders = findViewById(R.id.listViewOrders);
+        tabs = new TextView[]{
+                findViewById(R.id.tabAll),
+                findViewById(R.id.tabProcessing),
+                findViewById(R.id.tabShipped),
+                findViewById(R.id.tabDelivered),
+                findViewById(R.id.tabCancelled)
+        };
 
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -38,28 +50,55 @@ public class MyOrdersActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+        for (int i = 0; i < tabs.length; i++) {
+            final int index = i;
+            tabs[i].setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    selectedTab = index;
+                    showOrders();
+                }
+            });
+        }
     }
 
-    // جلب الطلبات الحقيقية المخزنة فعلياً وعرضها بالقائمة
     private void loadOrders() {
         orderManager.getAllOrders(new OrderManager.OrdersCallback() {
             @Override
             public void onOrdersLoaded(ArrayList<MyOrder> orders) {
-                orderList = orders;
-                if (orderList.isEmpty()) {
-                    Toast.makeText(MyOrdersActivity.this, "No orders yet. Start shopping!", Toast.LENGTH_SHORT).show();
-                }
-                adapter = new MyOrderAdapter(MyOrdersActivity.this, orderList);
-                listViewOrders.setAdapter(adapter);
+                allOrders = orders;
+                showOrders();
             }
         });
+    }
+
+    // عرض طلبات التبويب المختار وتلوينه
+    private void showOrders() {
+        for (int i = 0; i < tabs.length; i++) {
+            boolean selected = i == selectedTab;
+            tabs[i].setTextColor(getColor(selected ? R.color.purple_primary : R.color.gray_text));
+            tabs[i].setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
+        }
+
+        ArrayList<MyOrder> filtered = new ArrayList<>();
+        for (MyOrder order : allOrders) {
+            if (selectedTab == 0 || statuses[selectedTab].equals(order.getStatus())) {
+                filtered.add(order);
+            }
+        }
+
+        adapter = new MyOrderAdapter(this, filtered);
+        listViewOrders.setAdapter(adapter);
+
+        if (filtered.isEmpty()) {
+            Toast.makeText(this, "No orders here", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // إعادة تحميل الطلبات في كل مرة نرجع فيها لهذه الصفحة
-        // (مهم جداً لو المستخدم عمل طلب جديد من Checkout ورجع هون)
         loadOrders();
     }
 }
