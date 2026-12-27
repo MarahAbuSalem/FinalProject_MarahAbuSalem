@@ -1,139 +1,154 @@
 package com.example.finalproject.utils;
 
 import android.content.Context;
-import android.content.SharedPreferences;
+import android.widget.Toast;
 
 import com.example.finalproject.models.Address;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.SetOptions;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class AddressManager {
 
-    // اسم "الدفتر" يلي رح نخزن فيه العناوين
-    private static final String PREF_NAME = "NovaMartAddresses";
-    private static final String KEY_ADDRESS_COUNT = "addressCount";
+    private Context context;
 
-    private SharedPreferences prefs;
-    private SharedPreferences.Editor editor;
+    public interface AddressesCallback {
+        void onAddressesLoaded(ArrayList<Address> addresses);
+    }
+
+    public interface DefaultAddressCallback {
+        void onAddressLoaded(Address address); // null إذا لا يوجد عنوان
+    }
 
     public AddressManager(Context context) {
+        this.context = context.getApplicationContext();
+    }
+
+    // المسار: users / uid
+    private DocumentReference userRef() {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        prefs = context.getSharedPreferences(PREF_NAME + "_" + uid, Context.MODE_PRIVATE);
-        editor = prefs.edit();
+        return FirebaseFirestore.getInstance().collection("users").document(uid);
     }
 
-    // حفظ عنوان جديد
+    private Map<String, Object> toMap(Address address) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("id", address.getId());
+        data.put("label", address.getLabel());
+        data.put("fullName", address.getFullName());
+        data.put("street", address.getStreetAddress());
+        data.put("city", address.getCity());
+        data.put("phone", address.getPhoneNumber());
+        return data;
+    }
+
+    // رقم العنوان الافتراضي يُحفظ في مستند المستخدم، فيكون واحداً دائماً
+    private void setDefaultId(int id) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("defaultAddressId", id);
+        userRef().set(data, SetOptions.merge());
+    }
+
     public void addAddress(Address address) {
-        // نجيب عدد العناوين المحفوظة حالياً
-        int count = prefs.getInt(KEY_ADDRESS_COUNT, 0);
-
-        // إذا كان الجديد افتراضياً، نلغي الافتراضي عن السابقين
+        Map<String, Object> data = toMap(address);
+        data.put("createdAt", System.currentTimeMillis());
+        userRef().collection("addresses").document(String.valueOf(address.getId())).set(data);
         if (address.isDefault()) {
-            for (int i = 0; i < count; i++) {
-                editor.putBoolean("address_" + i + "_isDefault", false);
-            }
+            setDefaultId(address.getId());
         }
-
-        // نخزن كل معلومة من العنوان الجديد برقم خاص فيها
-        editor.putInt("address_" + count + "_id", address.getId());
-        editor.putString("address_" + count + "_label", address.getLabel());
-        editor.putString("address_" + count + "_fullName", address.getFullName());
-        editor.putString("address_" + count + "_street", address.getStreetAddress());
-        editor.putString("address_" + count + "_city", address.getCity());
-        editor.putString("address_" + count + "_phone", address.getPhoneNumber());
-        editor.putBoolean("address_" + count + "_isDefault", address.isDefault());
-
-        // نزيد العداد بواحد حتى نعرف كم عنوان صار محفوظ
-        editor.putInt(KEY_ADDRESS_COUNT, count + 1);
-        editor.apply();
     }
 
-    // إرجاع كل العناوين المحفوظة
-    public ArrayList<Address> getAllAddresses() {
-        ArrayList<Address> addressList = new ArrayList<>();
-        int count = prefs.getInt(KEY_ADDRESS_COUNT, 0);
-
-        // نمر على كل عنوان محفوظ ونرجعه من جديد كـ Address
-        for (int i = 0; i < count; i++) {
-            int id = prefs.getInt("address_" + i + "_id", 0);
-            String label = prefs.getString("address_" + i + "_label", "");
-            String fullName = prefs.getString("address_" + i + "_fullName", "");
-            String street = prefs.getString("address_" + i + "_street", "");
-            String city = prefs.getString("address_" + i + "_city", "");
-            String phone = prefs.getString("address_" + i + "_phone", "");
-            boolean isDefault = prefs.getBoolean("address_" + i + "_isDefault", false);
-
-            addressList.add(new Address(id, label, fullName, street, city, phone, isDefault));
+    public void updateAddress(final Address address) {
+        userRef().collection("addresses").document(String.valueOf(address.getId()))
+                .set(toMap(address), SetOptions.merge());
+        if (address.isDefault()) {
+            setDefaultId(address.getId());
+            return;
         }
-
-        return addressList;
-    }
-
-    // جلب العنوان الافتراضي (أو أول عنوان إذا ما في افتراضي محدد)
-    public Address getDefaultAddress() {
-        ArrayList<Address> allAddresses = getAllAddresses();
-
-        if (allAddresses.isEmpty()) {
-            return null;
-        }
-
-        for (Address address : allAddresses) {
-            if (address.isDefault()) {
-                return address;
-            }
-        }
-
-        // لو ما في عنوان معلّم كـ Default، رجعي أول عنوان بالقائمة
-        return allAddresses.get(0);
-    }
-
-    // حذف عنوان معين بناءً على الـ id تبعه
-    public void deleteAddress(int addressId) {
-        ArrayList<Address> currentList = getAllAddresses();
-        ArrayList<Address> updatedList = new ArrayList<>();
-
-        // نحتفظ بكل العناوين ما عدا العنوان يلي بدنا نحذفه
-        for (Address address : currentList) {
-            if (address.getId() != addressId) {
-                updatedList.add(address);
-            }
-        }
-
-        // نمسح كل شي ونعيد كتابة القائمة الجديدة من الصفر
-        rewriteAllAddresses(updatedList);
-    }
-
-    // تحديث عنوان موجود (بعد التعديل)
-    public void updateAddress(Address updatedAddress) {
-        ArrayList<Address> currentList = getAllAddresses();
-        ArrayList<Address> updatedList = new ArrayList<>();
-
-        for (Address address : currentList) {
-            if (address.getId() == updatedAddress.getId()) {
-                updatedList.add(updatedAddress); // نستبدل القديم بالجديد
-            } else {
-                if (updatedAddress.isDefault()) {
-                    address.setDefault(false);
+        // إذا أُلغيت العلامة عن العنوان الافتراضي
+        userRef().get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(Task<DocumentSnapshot> task) {
+                if (!task.isSuccessful()) {
+                    return;
                 }
-                updatedList.add(address);
+                Long defaultId = task.getResult().getLong("defaultAddressId");
+                if (defaultId != null && defaultId.intValue() == address.getId()) {
+                    userRef().update("defaultAddressId", FieldValue.delete());
+                }
             }
-        }
-
-        rewriteAllAddresses(updatedList);
+        });
     }
 
-    // دالة مساعدة: تمسح كل شي وتعيد كتابة القائمة كاملة من جديد
-    private void rewriteAllAddresses(ArrayList<Address> addressList) {
-        editor.clear();
-        editor.apply();
-
-        for (Address address : addressList) {
-            addAddress(address);
-        }
+    public void deleteAddress(int addressId) {
+        userRef().collection("addresses").document(String.valueOf(addressId)).delete();
     }
-    // معرفة إذا كان فيه عناوين محفوظة أصلاً
-    public boolean hasAddresses() {
-        return prefs.getInt(KEY_ADDRESS_COUNT, 0) > 0;
+
+    public void getAllAddresses(final AddressesCallback callback) {
+        userRef().get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(Task<DocumentSnapshot> task) {
+                if (!task.isSuccessful()) {
+                    showError(task.getException());
+                    return;
+                }
+                loadList(task.getResult().getLong("defaultAddressId"), callback);
+            }
+        });
+    }
+
+    private void loadList(final Long defaultId, final AddressesCallback callback) {
+        userRef().collection("addresses").orderBy("createdAt", Query.Direction.ASCENDING).get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(Task<QuerySnapshot> task) {
+                        if (!task.isSuccessful()) {
+                            showError(task.getException());
+                            return;
+                        }
+                        ArrayList<Address> list = new ArrayList<>();
+                        for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                            int id = doc.getLong("id").intValue();
+                            list.add(new Address(id,
+                                    doc.getString("label"),
+                                    doc.getString("fullName"),
+                                    doc.getString("street"),
+                                    doc.getString("city"),
+                                    doc.getString("phone"),
+                                    defaultId != null && defaultId.intValue() == id));
+                        }
+                        callback.onAddressesLoaded(list);
+                    }
+                });
+    }
+
+    // الافتراضي، وإن لم يوجد فأول عنوان
+    public void getDefaultAddress(final DefaultAddressCallback callback) {
+        getAllAddresses(new AddressesCallback() {
+            @Override
+            public void onAddressesLoaded(ArrayList<Address> addresses) {
+                Address result = addresses.isEmpty() ? null : addresses.get(0);
+                for (Address address : addresses) {
+                    if (address.isDefault()) {
+                        result = address;
+                    }
+                }
+                callback.onAddressLoaded(result);
+            }
+        });
+    }
+
+    private void showError(Exception e) {
+        Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
     }
 }

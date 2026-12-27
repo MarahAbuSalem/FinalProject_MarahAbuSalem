@@ -100,19 +100,24 @@ public class CheckoutActivity extends AppCompatActivity {
 
     // عرض بيانات المستخدم والعنوان الحقيقية بدل النصوص الثابتة
     private void loadUserAndAddressData() {
-        currentAddress = addressManager.getDefaultAddress();
+        addressManager.getDefaultAddress(new AddressManager.DefaultAddressCallback() {
+            @Override
+            public void onAddressLoaded(Address address) {
+                currentAddress = address;
 
-        if (currentAddress != null) {
-            tvName.setText(currentAddress.getFullName());
-            tvAddress.setText(currentAddress.getStreetAddress() + ", " + currentAddress.getCity());
-            tvPhone.setText(currentAddress.getPhoneNumber());
-        } else {
-            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-            String userName = user != null ? user.getDisplayName() : null;
-            tvName.setText(userName != null && !userName.isEmpty() ? userName : "Guest User");
-            tvAddress.setText("No address saved yet");
-            tvPhone.setText("Add a phone number");
-        }
+                if (currentAddress != null) {
+                    tvName.setText(currentAddress.getFullName());
+                    tvAddress.setText(currentAddress.getStreetAddress() + ", " + currentAddress.getCity());
+                    tvPhone.setText(currentAddress.getPhoneNumber());
+                } else {
+                    FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+                    String userName = user != null ? user.getDisplayName() : null;
+                    tvName.setText(userName != null && !userName.isEmpty() ? userName : "Guest User");
+                    tvAddress.setText("No address saved yet");
+                    tvPhone.setText("Add a phone number");
+                }
+            }
+        });
     }
 
     private void setupClickListeners() {

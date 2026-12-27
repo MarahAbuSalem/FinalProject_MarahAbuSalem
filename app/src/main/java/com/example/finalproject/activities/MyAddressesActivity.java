@@ -51,19 +51,21 @@ public class MyAddressesActivity extends AppCompatActivity {
             }
         });
 
-        loadAddresses();
     }
 
     // دالة بسيطة تجيب العناوين الحقيقية وتعرضها بالقائمة
     private void loadAddresses() {
-        addressList = addressManager.getAllAddresses();
-
-        if (addressList.isEmpty()) {
-            Toast.makeText(this, "No addresses yet. Add your first address!", Toast.LENGTH_SHORT).show();
-        }
-
-        adapter = new AddressAdapter(this, addressList);
-        listViewAddresses.setAdapter(adapter);
+        addressManager.getAllAddresses(new AddressManager.AddressesCallback() {
+            @Override
+            public void onAddressesLoaded(ArrayList<Address> addresses) {
+                addressList = addresses;
+                if (addressList.isEmpty()) {
+                    Toast.makeText(MyAddressesActivity.this, "No addresses yet. Add your first address!", Toast.LENGTH_SHORT).show();
+                }
+                adapter = new AddressAdapter(MyAddressesActivity.this, addressList);
+                listViewAddresses.setAdapter(adapter);
+            }
+        });
     }
 
     @Override
