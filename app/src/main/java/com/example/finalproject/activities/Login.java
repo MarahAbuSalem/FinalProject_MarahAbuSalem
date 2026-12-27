@@ -51,7 +51,22 @@ public class Login extends AppCompatActivity {
         tvForgotPassword.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "Forgot Password clicked", Toast.LENGTH_SHORT).show();
+                String email = etEmail.getText().toString().trim();
+                if (email.isEmpty()) {
+                    etEmail.setError("Enter your email first");
+                    return;
+                }
+                mAuth.sendPasswordResetEmail(email)
+                        .addOnCompleteListener(Login.this, new OnCompleteListener<Void>() {
+                            @Override
+                            public void onComplete(Task<Void> task) {
+                                if (task.isSuccessful()) {
+                                    Toast.makeText(Login.this, "Check your email to reset your password", Toast.LENGTH_LONG).show();
+                                } else {
+                                    Toast.makeText(Login.this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                                }
+                            }
+                        });
             }
         });
 
