@@ -136,4 +136,5 @@
     <string name="send_us">أرسل لنا رسالة</string>
     <string name="as_soon_as">سنرد عليك في أقرب وقت ممكن</string>
     <string name="send_message">إرسال الرسالة</string>
+    <string name="category_home">المنزل</string>
 </resources>

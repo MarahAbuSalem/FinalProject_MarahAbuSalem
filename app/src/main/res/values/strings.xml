@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
 
     <!-- ==================== عام ==================== -->
     <string name="app_name">NovaMart</string>
@@ -239,5 +240,7 @@
     <!-- ==================== Placeholder ==================== -->
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="category_home">Home</string>
 
 </resources>

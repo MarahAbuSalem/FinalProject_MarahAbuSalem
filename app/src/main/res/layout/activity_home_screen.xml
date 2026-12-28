@@ -372,7 +372,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="5dp"
-                            android:text="@string/home"
+                            android:text="@string/category_home"
                             android:textSize="11sp" />
 
                     </LinearLayout>
