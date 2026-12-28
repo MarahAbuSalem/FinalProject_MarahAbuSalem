@@ -15,7 +15,7 @@
         android:layout_centerInParent="true"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:layoutDirection="ltr">
+        >
 
         <!-- دائرة النجاح -->
         <com.airbnb.lottie.LottieAnimationView
@@ -65,7 +65,7 @@
             android:stateListAnimator="@null"
             android:text="@string/continue_shopping_btn"
             android:textAllCaps="false"
-            android:textColor="@color/white"
+            android:textColor="@color/on_purple"
             android:textSize="16sp"
             android:textStyle="bold"/>
 
@@ -79,7 +79,7 @@
             android:stateListAnimator="@null"
             android:text="@string/view_orders_btn"
             android:textAllCaps="false"
-            android:textColor="@color/white"
+            android:textColor="@color/on_purple"
             android:textSize="16sp"
             android:textStyle="bold"/>
 

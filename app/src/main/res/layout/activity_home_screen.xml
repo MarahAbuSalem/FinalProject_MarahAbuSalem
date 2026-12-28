@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:layoutDirection="ltr">
+    >
 
     <ScrollView
         android:id="@+id/scroll_home"
@@ -115,7 +115,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="@string/discount_title"
-                        android:textColor="@color/white"
+                        android:textColor="@color/on_purple"
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
@@ -124,7 +124,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/discount_subtitle"
-                        android:textColor="@color/white"
+                        android:textColor="@color/on_purple"
                         android:textSize="16sp" />
 
                     <Button
@@ -158,7 +158,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_centerHorizontal="true"
                     android:text="@string/banner_dots"
-                    android:textColor="@color/white"
+                    android:textColor="@color/on_purple"
                     android:textSize="14sp" />
 
             </RelativeLayout>

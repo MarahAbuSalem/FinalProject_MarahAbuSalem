@@ -5,7 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white"
-    android:layoutDirection="ltr">
+    >
     <RelativeLayout
         android:id="@+id/layout_header"
         android:layout_width="match_parent"
@@ -86,7 +86,7 @@
                     android:id="@+id/iv_arrow1"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:src="@drawable/ic_arrow_right"
                     app:tint="@color/gray_text"/>
@@ -105,14 +105,14 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_centerVertical="true"
-                    android:src="@drawable/ic_notification"
+                    android:src="@drawable/ic_notifications"
                     app:tint="@color/gray_text"/>
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/iv_icon_notification"
-                    android:layout_toLeftOf="@+id/iv_arrow2"
-                    android:layout_marginLeft="16dp"
+                    android:layout_toEndOf="@id/iv_icon_notification"
+                    android:layout_toStartOf="@+id/iv_arrow2"
+                    android:layout_marginStart="16dp"
                     android:orientation="vertical">
                     <TextView
                         android:layout_width="wrap_content"
@@ -133,7 +133,7 @@
                     android:id="@+id/iv_arrow2"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:src="@drawable/ic_arrow_right"
                     app:tint="@color/gray_text"/>
@@ -157,9 +157,9 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/iv_icon_privacy"
-                    android:layout_toLeftOf="@+id/iv_arrow3"
-                    android:layout_marginLeft="16dp"
+                    android:layout_toEndOf="@id/iv_icon_privacy"
+                    android:layout_toStartOf="@+id/iv_arrow3"
+                    android:layout_marginStart="16dp"
                     android:orientation="vertical">
                     <TextView
                         android:layout_width="wrap_content"
@@ -204,8 +204,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/iv_icon_language"
-                    android:layout_marginLeft="16dp"
+                    android:layout_toEndOf="@id/iv_icon_language"
+                    android:layout_marginStart="16dp"
                     android:layout_centerVertical="true"
                     android:text="@string/language"
                     android:textColor="@color/black"
@@ -215,7 +215,7 @@
                     android:id="@+id/tv_current_language"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toLeftOf="@+id/iv_arrow4"
+                    android:layout_toStartOf="@+id/iv_arrow4"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="8dp"
                     android:text="@string/english"
@@ -249,8 +249,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/iv_icon_currency"
-                    android:layout_marginLeft="16dp"
+                    android:layout_toEndOf="@id/iv_icon_currency"
+                    android:layout_marginStart="16dp"
                     android:layout_centerVertical="true"
                     android:text="@string/currency"
                     android:textColor="@color/black"
@@ -260,8 +260,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginRight="8dp"
-                    android:layout_toLeftOf="@+id/iv_arrow5"
+                    android:layout_marginEnd="8dp"
+                    android:layout_toStartOf="@+id/iv_arrow5"
                     android:text="@string/usd"
                     android:textColor="@color/gray_text"
                     android:textSize="14sp" />
@@ -333,8 +333,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/iv_icon_info"
-                    android:layout_marginLeft="16dp"
+                    android:layout_toEndOf="@id/iv_icon_info"
+                    android:layout_marginStart="16dp"
                     android:layout_centerVertical="true"
                     android:text="@string/about"
                     android:textColor="@color/black"
@@ -343,7 +343,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:text="@string/version"
                     android:textColor="@color/gray_text"
@@ -362,7 +362,7 @@
                     android:layout_height="20dp"
                     android:src="@drawable/ic_logout"
                     app:tint="@color/red"
-                    android:layout_marginRight="8dp"/>
+                    android:layout_marginEnd="8dp"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

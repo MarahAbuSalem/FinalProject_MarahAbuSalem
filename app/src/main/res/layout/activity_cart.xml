@@ -133,7 +133,7 @@
             android:backgroundTint="@color/purple_dark"
             android:text="@string/checkout"
             android:textAllCaps="false"
-            android:textColor="@color/white"
+            android:textColor="@color/on_purple"
             android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>

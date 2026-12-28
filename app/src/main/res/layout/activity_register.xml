@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:background="@color/white"
-    android:layoutDirection="ltr"
+
     android:id="@+id/main3">
 
 
@@ -204,7 +204,7 @@
             android:layout_marginTop="24dp"
             android:background="@drawable/bg_button_purple"
             android:text="@string/register_btn"
-            android:textColor="@color/white"
+            android:textColor="@color/on_purple"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textAllCaps="false"/>

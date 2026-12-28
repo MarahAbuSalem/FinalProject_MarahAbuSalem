@@ -6,7 +6,7 @@
     android:orientation="horizontal"
     android:background="@color/white"
     android:padding="12dp"
-    android:layoutDirection="ltr"
+
     >
     <ImageView
         android:id="@+id/iv_product_image"

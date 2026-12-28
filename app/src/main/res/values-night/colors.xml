@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ألوان الوضع الداكن: تحل محل ألوان values تلقائياً -->
+    <color name="white">#1E1E1E</color>
+    <color name="black">#F2F2F7</color>
+    <color name="black_text">#F2F2F7</color>
+    <color name="gray_text">#A1A1A6</color>
+    <color name="border_gray">#3A3A3C</color>
+    <color name="hint_gray">#6E6E73</color>
+
+    <color name="product_bg">#2A2A2C</color>
+    <color name="light_purple_bg">#2C2647</color>
+    <color name="light_orange_bg">#3D2E1C</color>
+    <color name="light_pink_bg">#3D2230</color>
+    <color name="light_green_bg">#24331F</color>
+
+    <color name="screen_background">#121212</color>
+    <color name="card_background">#1E1E1E</color>
+    <color name="item_text">#E5E5EA</color>
+    <color name="item_count">#A1A1A6</color>
+</resources>

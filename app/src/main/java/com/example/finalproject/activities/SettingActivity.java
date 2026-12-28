@@ -99,7 +99,7 @@ public class SettingActivity extends AppCompatActivity {
             layoutPrivacySecurity.setOnClickListener(v -> Toast.makeText(this, "Privacy & Security", Toast.LENGTH_SHORT).show());
         }
         if (layoutLanguage != null) {
-            layoutLanguage.setOnClickListener(v -> Toast.makeText(this, "Language: English", Toast.LENGTH_SHORT).show());
+            layoutLanguage.setOnClickListener(v -> showLanguageDialog());
         }
         if (layoutCurrency != null) {
             layoutCurrency.setOnClickListener(v -> Toast.makeText(this, "Currency: USD ($)", Toast.LENGTH_SHORT).show());
@@ -139,6 +139,20 @@ public class SettingActivity extends AppCompatActivity {
                 .setTitle("About NovaMart")
                 .setMessage("NovaMart App\nVersion 1.0.0\n\nYour premier shopping destination.")
                 .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+    private void showLanguageDialog() {
+        String[] languages = {"English", "العربية"};
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.language)
+                .setItems(languages, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        String code = which == 0 ? "en" : "ar";
+                        AppCompatDelegate.setApplicationLocales(
+                                androidx.core.os.LocaleListCompat.forLanguageTags(code));
+                    }
+                })
                 .show();
     }
 }

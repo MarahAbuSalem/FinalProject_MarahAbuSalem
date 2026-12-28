@@ -37,4 +37,6 @@
     <color name="status_processing_text">#F39C12</color>
     <color name="status_cancelled_bg">#FDECEC</color>
     <color name="status_cancelled_text">#E74C3C</color>
+
+    <color name="on_purple">#FFFFFF</color>
 </resources>

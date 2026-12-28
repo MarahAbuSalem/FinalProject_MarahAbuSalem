@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white"
-    android:layoutDirection="ltr">
+    >
 
     <!-- الهيدر البنفسجي -->
     <RelativeLayout
@@ -44,7 +44,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="12dp"
             android:text="@string/default_user_name"
-            android:textColor="@color/white"
+            android:textColor="@color/on_purple"
             android:textSize="18sp"
             android:textStyle="bold"/>
 
