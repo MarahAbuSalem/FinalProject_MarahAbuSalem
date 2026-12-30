@@ -256,40 +256,42 @@ public class ProductDetailsActivity extends AppCompatActivity {
         textView.setBackground(shape);
     }
     private void setDetailsByName(String name) {
-        String desc = "High quality product crafted with premium materials. Perfect for everyday use.";
+        int desc = R.string.desc_default;
         int revCount = 86;
 
         if (name != null) {
             switch (name) {
                 case "Leather Bag":
-                    desc = "Chic and versatile shoulder bag made from premium vegan leather. Perfect for everyday use and special occasions.";
+                    desc = R.string.desc_bag;
                     revCount = 86;
                     break;
                 case "Glow Skin Care Set":
-                    desc = "Complete 5-piece skincare set for a glowing, healthy and hydrated skin. Includes cleanser, toner, serum, moisturizer and eye cream.";
+                    desc = R.string.desc_skin;
                     revCount = 76;
                     break;
                 case "Modern Fabric Sofa":
-                    desc = "Stylish and comfortable 3-seater sofa perfect for any living room. Made with high-quality fabric and sturdy wooden legs.";
+                    desc = R.string.desc_sofa;
                     revCount = 56;
                     break;
                 case "Hoodie":
-                    desc = "Comfortable and stylish hoodie made from premium cotton blend fabric. Perfect for everyday wear.";
+                    desc = R.string.desc_hoodie;
                     revCount = 85;
                     break;
                 case "Nike Air Max 270":
-                    desc = "The Nike Air Max 270 delivers all-day comfort with a large Max Air unit for unrivaled cushioning.";
+                    desc = R.string.desc_nike;
                     revCount = 98;
                     break;
                 case "iPhone 15":
-                    desc = "The iPhone 15 features a 6.1-inch Super Retina XDR display, A16 Bionic chip, and advanced dual-camera system.";
+                    desc = R.string.desc_iphone;
                     revCount = 120;
                     break;
             }
         }
         if (product_description != null) product_description.setText(desc);
-        if (reviews != null) reviews.setText(" (" + revCount + " reviews)");
+        if (reviews != null) reviews.setText(getString(R.string.reviews_count, revCount));
     }
+
+
 
     private void setupClickListeners() {
         // زر الرجوع

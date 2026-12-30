@@ -242,5 +242,20 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="category_home">Home</string>
+    <string name="items_count">12 items</string>
+
+
+    <string name="desc_default">High quality product crafted with premium materials. Perfect for everyday use.</string>
+    <string name="desc_bag">Chic and versatile shoulder bag made from premium vegan leather. Perfect for everyday use and special occasions.</string>
+    <string name="desc_skin">Complete 5-piece skincare set for a glowing, healthy and hydrated skin. Includes cleanser, toner, serum, moisturizer and eye cream.</string>
+    <string name="desc_sofa">Stylish and comfortable 3-seater sofa perfect for any living room. Made with high-quality fabric and sturdy wooden legs.</string>
+    <string name="desc_hoodie">Comfortable and stylish hoodie made from premium cotton blend fabric. Perfect for everyday wear.</string>
+    <string name="desc_nike">The Nike Air Max 270 delivers all-day comfort with a large Max Air unit for unrivaled cushioning.</string>
+    <string name="desc_iphone">The iPhone 15 features a 6.1-inch Super Retina XDR display, A16 Bionic chip, and advanced dual-camera system.</string>
+    <string name="reviews_count">" (%1$d reviews)"</string>
+
+    <string name="cart_title">Your Cart (%1$d)</string>
+    <string name="cart_empty">Your cart is empty!</string>
+
 
 </resources>

@@ -49,7 +49,7 @@ public class CartActivity extends AppCompatActivity {
         if (btnCheckout != null) {
             btnCheckout.setOnClickListener(v -> {
                 if (CartManager.getCartList().isEmpty()) {
-                    Toast.makeText(CartActivity.this, "Your cart is empty!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CartActivity.this, R.string.cart_empty, Toast.LENGTH_SHORT).show();
                     return;
                 }
                 int totalItems = 0;
@@ -119,7 +119,7 @@ public class CartActivity extends AppCompatActivity {
 
         // تحديث عنوان الشاشة بالعدد الفعلي
         if (tvCartHeaderTitle != null) {
-            tvCartHeaderTitle.setText("Your Cart (" + totalItemCount + ")");
+            tvCartHeaderTitle.setText(getString(R.string.cart_title, totalItemCount));
         }
 
         // تحديث الأسعار

@@ -137,4 +137,15 @@
     <string name="as_soon_as">سنرد عليك في أقرب وقت ممكن</string>
     <string name="send_message">إرسال الرسالة</string>
     <string name="category_home">المنزل</string>
+    <string name="items_count">12 منتجاً</string>
+    <string name="desc_default">منتج عالي الجودة مصنوع من خامات ممتازة، ومثالي للاستخدام اليومي.</string>
+    <string name="desc_bag">حقيبة كتف أنيقة ومتعددة الاستخدامات من الجلد النباتي الفاخر، مثالية للاستخدام اليومي والمناسبات.</string>
+    <string name="desc_skin">مجموعة عناية متكاملة من 5 قطع لبشرة مشرقة وصحية ورطبة. تشمل الغسول والتونر والسيروم والمرطب وكريم العين.</string>
+    <string name="desc_sofa">أريكة أنيقة ومريحة بثلاثة مقاعد تناسب أي غرفة معيشة، من قماش عالي الجودة وأرجل خشبية متينة.</string>
+    <string name="desc_hoodie">هودي مريح وأنيق من خليط القطن الفاخر، مثالي للارتداء اليومي.</string>
+    <string name="desc_nike">حذاء Nike Air Max 270 يمنحك راحة طوال اليوم بوسادة Max Air كبيرة.</string>
+    <string name="desc_iphone">يتميز iPhone 15 بشاشة Super Retina XDR مقاس 6.1 إنش ومعالج A16 Bionic ونظام كاميرا مزدوجة متطور.</string>
+    <string name="reviews_count">" (%1$d تقييم)"</string>
+    <string name="cart_title">سلتك (%1$d)</string>
+    <string name="cart_empty">سلتك فارغة!</string>
 </resources>

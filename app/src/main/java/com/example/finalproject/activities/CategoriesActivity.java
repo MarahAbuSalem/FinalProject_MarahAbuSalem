@@ -46,7 +46,7 @@ public class CategoriesActivity extends AppCompatActivity {
         categoryArrayList.add(
                 new Category(
                         1,
-                        "Fashion",
+                        getString(R.string.fashion),
                         R.drawable.category_fashion,
                         FashionActivity.class
                 )
@@ -56,7 +56,7 @@ public class CategoriesActivity extends AppCompatActivity {
         categoryArrayList.add(
                 new Category(
                         2,
-                        "Electronics",
+                        getString(R.string.electronics),
                         R.drawable.category_electronics,
                         ElectronicsActivity.class
                 )
@@ -66,7 +66,7 @@ public class CategoriesActivity extends AppCompatActivity {
         categoryArrayList.add(
                 new Category(
                         3,
-                        "Shoes",
+                        getString(R.string.shoes),
                         R.drawable.category_shoes,
                         ShoesActivity.class
                 )
@@ -76,7 +76,7 @@ public class CategoriesActivity extends AppCompatActivity {
         categoryArrayList.add(
                 new Category(
                         4,
-                        "Beauty",
+                        getString(R.string.beauty),
                         R.drawable.category_beauty,
                         BeautyActivity.class
                 )
@@ -86,7 +86,7 @@ public class CategoriesActivity extends AppCompatActivity {
         categoryArrayList.add(
                 new Category(
                         5,
-                        "Accessories",
+                        getString(R.string.accessories),
                         R.drawable.category_accessories,
                         AccessoriesActivity.class
                 )
@@ -96,7 +96,7 @@ public class CategoriesActivity extends AppCompatActivity {
         categoryArrayList.add(
                 new Category(
                         6,
-                        "Home",
+                        getString(R.string.category_home),
                         R.drawable.category_home,
                         HomeProductsActivity.class
                 )
@@ -125,8 +125,7 @@ public class CategoriesActivity extends AppCompatActivity {
 
                 Intent intent = new Intent(CategoriesActivity.this, CartActivity.class);
                 startActivity(intent);
-
-                startActivity(intent);
+                
             }
         });
     }
