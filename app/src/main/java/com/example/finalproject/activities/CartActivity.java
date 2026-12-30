@@ -62,10 +62,7 @@ public class CartActivity extends AppCompatActivity {
                 intent.putExtra("shipping_price", shippingFee);
                 intent.putExtra("item_count", totalItems);
 
-                CartManager.clearCart();
-                if(cartAdapter != null){
-                    cartAdapter.notifyDataSetChanged();
-                }
+
                 startActivity(intent);
             });
         }
