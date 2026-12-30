@@ -155,4 +155,39 @@
     <string name="details_payment">طريقة الدفع</string>
     <string name="details_products">المنتجات</string>
     <string name="ok_btn">حسناً</string>
+
+    <string name="msg_enter_email">أدخل بريدك الإلكتروني أولاً</string>
+    <string name="msg_reset_sent">تفقد بريدك لإعادة تعيين كلمة المرور</string>
+    <string name="msg_fill_fields">يرجى تعبئة جميع الحقول</string>
+    <string name="msg_valid_email">يرجى إدخال بريد إلكتروني صحيح</string>
+    <string name="msg_login_ok">تم تسجيل الدخول بنجاح</string>
+    <string name="msg_google">الدخول عبر Google غير متاح حالياً</string>
+    <string name="msg_facebook">الدخول عبر Facebook غير متاح حالياً</string>
+    <string name="msg_terms">الشروط والأحكام</string>
+    <string name="msg_short_password">كلمة المرور يجب ألا تقل عن 6 خانات</string>
+    <string name="msg_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="msg_agree_terms">يرجى الموافقة على الشروط والأحكام</string>
+    <string name="msg_account_created">تم إنشاء الحساب بنجاح</string>
+    <string name="msg_light_on">تم تفعيل الوضع الفاتح</string>
+    <string name="msg_dark_on">تم تفعيل الوضع الداكن</string>
+    <string name="msg_account_settings">إعدادات الحساب</string>
+    <string name="msg_notification_settings">إعدادات الإشعارات</string>
+    <string name="msg_privacy">الخصوصية والأمان</string>
+    <string name="msg_currency">العملة: دولار ($)</string>
+    <string name="dialog_logout_title">تسجيل الخروج</string>
+    <string name="dialog_logout_message">هل تريد تسجيل الخروج؟</string>
+    <string name="yes_btn">نعم</string>
+    <string name="cancel_btn">إلغاء</string>
+    <string name="msg_logged_out">تم تسجيل الخروج</string>
+    <string name="dialog_about_title">حول NovaMart</string>
+    <string name="dialog_about_message">تطبيق NovaMart\nالإصدار 1.0.0\n\nوجهتك المفضلة للتسوق.</string>
+    <string name="guest_user">مستخدم زائر</string>
+    <string name="msg_no_address">لا يوجد عنوان محفوظ</string>
+    <string name="msg_add_phone">أضف رقم هاتف</string>
+    <string name="msg_add_address_first">يرجى إضافة عنوان شحن أولاً</string>
+    <string name="msg_no_addresses">لا توجد عناوين بعد، أضف عنوانك الأول</string>
+    <string name="msg_address_updated">تم تحديث العنوان</string>
+    <string name="msg_address_saved">تم حفظ العنوان</string>
+    <string name="msg_no_orders">لا توجد طلبات هنا</string>
+
 </resources>

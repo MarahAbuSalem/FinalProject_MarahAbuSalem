@@ -53,7 +53,7 @@ public class Login extends AppCompatActivity {
             public void onClick(View v) {
                 String email = etEmail.getText().toString().trim();
                 if (email.isEmpty()) {
-                    etEmail.setError("Enter your email first");
+                    etEmail.setError(getString(R.string.msg_enter_email));
                     return;
                 }
                 mAuth.sendPasswordResetEmail(email)
@@ -61,7 +61,7 @@ public class Login extends AppCompatActivity {
                             @Override
                             public void onComplete(Task<Void> task) {
                                 if (task.isSuccessful()) {
-                                    Toast.makeText(Login.this, "Check your email to reset your password", Toast.LENGTH_LONG).show();
+                                    Toast.makeText(Login.this, R.string.msg_reset_sent, Toast.LENGTH_LONG).show();
                                 } else {
                                     Toast.makeText(Login.this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
                                 }
@@ -77,12 +77,12 @@ public class Login extends AppCompatActivity {
                 String password = etPassword.getText().toString().trim();
 
                 if (email.isEmpty() || password.isEmpty()) {
-                    Toast.makeText(getApplicationContext(), "Please fill all fields", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_fill_fields, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    Toast.makeText(getApplicationContext(), "Please enter a valid email", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_valid_email, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -96,7 +96,7 @@ public class Login extends AppCompatActivity {
                                     Toast.makeText(Login.this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
                                     return;
                                 }
-                                Toast.makeText(Login.this, "Login successful!", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(Login.this, R.string.msg_login_ok, Toast.LENGTH_SHORT).show();
                                 Intent intent = new Intent(Login.this, HomeScreenActivity.class);
                                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                 startActivity(intent);
@@ -109,14 +109,14 @@ public class Login extends AppCompatActivity {
         btnGoogle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "Google Sign-In clicked", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), R.string.msg_google, Toast.LENGTH_SHORT).show();
             }
         });
 
         btnFacebook.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "Facebook Sign-In clicked", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), R.string.msg_facebook, Toast.LENGTH_SHORT).show();
             }
         });
 

@@ -112,9 +112,9 @@ public class CheckoutActivity extends AppCompatActivity {
                 } else {
                     FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
                     String userName = user != null ? user.getDisplayName() : null;
-                    tvName.setText(userName != null && !userName.isEmpty() ? userName : "Guest User");
-                    tvAddress.setText("No address saved yet");
-                    tvPhone.setText("Add a phone number");
+                    tvName.setText(userName != null && !userName.isEmpty() ? userName : getString(R.string.guest_user));
+                    tvAddress.setText(getString(R.string.msg_no_address));
+                    tvPhone.setText(getString(R.string.msg_add_phone));
                 }
             }
         });
@@ -162,12 +162,12 @@ public class CheckoutActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 if (currentAddress == null) {
-                    Toast.makeText(CheckoutActivity.this, "Please add a shipping address first", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CheckoutActivity.this, R.string.msg_add_address_first, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (subtotal <= 0) {
-                    Toast.makeText(CheckoutActivity.this, "Your cart is empty", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CheckoutActivity.this, R.string.cart_empty, Toast.LENGTH_SHORT).show();
                     return;
                 }
 

@@ -1,5 +1,7 @@
 package com.example.finalproject.activities;
 
+import android.widget.CompoundButton;
+import androidx.appcompat.widget.SwitchCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import android.content.Context;
 import android.content.Intent;
@@ -17,7 +19,9 @@ import androidx.appcompat.app.AppCompatDelegate;
 import com.example.finalproject.R;
 
 public class SettingActivity extends AppCompatActivity {
-    ImageView btnBack, btnDarkMode;
+
+    private SwitchCompat btnDarkMode;
+    private ImageView btnBack;
     RelativeLayout layoutAccountSettings, layoutNotificationSettings, layoutPrivacySecurity, layoutLanguage, layoutCurrency, layoutAbout;
     LinearLayout btnLogout;
 
@@ -48,33 +52,17 @@ public class SettingActivity extends AppCompatActivity {
 
     // --- 1. تفعيل وإيقاف الـ Dark Mode ---
     private void setupDarkModeToggle() {
-        if (btnDarkMode != null) {
-            SharedPreferences initPrefs = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-            boolean currentNightMode = initPrefs.getBoolean(KEY_NIGHT_MODE, false);
+        final SharedPreferences prefs = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        btnDarkMode.setChecked(prefs.getBoolean(KEY_NIGHT_MODE, false));
 
-            if (currentNightMode) {
-                btnDarkMode.setImageResource(R.drawable.ic_radio_on);
-            }else{
-                btnDarkMode.setImageResource(R.drawable.ic_radio_off);
+        btnDarkMode.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putBoolean(KEY_NIGHT_MODE, isChecked).apply();
+                AppCompatDelegate.setDefaultNightMode(isChecked
+                        ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
             }
-            btnDarkMode.setOnClickListener(v -> {
-                SharedPreferences prefs = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-                boolean isNightMode = prefs.getBoolean(KEY_NIGHT_MODE, false);
-                if (isNightMode) {
-                    // التحويل للوضع الفاتح
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                    prefs.edit().putBoolean(KEY_NIGHT_MODE, false).apply();
-                    btnDarkMode.setImageResource(R.drawable.ic_radio_off);
-                    Toast.makeText(this, "Light Mode Enabled", Toast.LENGTH_SHORT).show();
-                } else {
-                    // التحويل للوضع الداكن
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                    prefs.edit().putBoolean(KEY_NIGHT_MODE, true).apply();
-                    btnDarkMode.setImageResource(R.drawable.ic_radio_on);
-                    Toast.makeText(this, "Dark Mode Enabled", Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
+        });
     }
 
     private void setupClickListeners() {
@@ -90,19 +78,19 @@ public class SettingActivity extends AppCompatActivity {
 
         // باقي الخيارات مع رسائل توضيحية بسيطة
         if (layoutAccountSettings != null) {
-            layoutAccountSettings.setOnClickListener(v -> Toast.makeText(this, "Account Settings", Toast.LENGTH_SHORT).show());
+            layoutAccountSettings.setOnClickListener(v -> Toast.makeText(this, R.string.msg_account_settings, Toast.LENGTH_SHORT).show());
         }
         if (layoutNotificationSettings != null) {
-            layoutNotificationSettings.setOnClickListener(v -> Toast.makeText(this, "Notification Settings", Toast.LENGTH_SHORT).show());
+            layoutNotificationSettings.setOnClickListener(v -> Toast.makeText(this, R.string.msg_notification_settings, Toast.LENGTH_SHORT).show());
         }
         if (layoutPrivacySecurity != null) {
-            layoutPrivacySecurity.setOnClickListener(v -> Toast.makeText(this, "Privacy & Security", Toast.LENGTH_SHORT).show());
+            layoutPrivacySecurity.setOnClickListener(v -> Toast.makeText(this, R.string.msg_privacy, Toast.LENGTH_SHORT).show());
         }
         if (layoutLanguage != null) {
             layoutLanguage.setOnClickListener(v -> showLanguageDialog());
         }
         if (layoutCurrency != null) {
-            layoutCurrency.setOnClickListener(v -> Toast.makeText(this, "Currency: USD ($)", Toast.LENGTH_SHORT).show());
+            layoutCurrency.setOnClickListener(v -> Toast.makeText(this, R.string.msg_currency, Toast.LENGTH_SHORT).show());
         }
         if (layoutAbout != null) {
             layoutAbout.setOnClickListener(v -> showAboutDialog());
@@ -112,10 +100,10 @@ public class SettingActivity extends AppCompatActivity {
     // --- نافذة تأكيد تسجيل الخروج ---
     private void showLogoutConfirmationDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("Log Out")
-                .setMessage("Are you sure you want to log out?")
-                .setPositiveButton("Yes", (dialog, which) -> performLogout())
-                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .setTitle(R.string.dialog_logout_title)
+                .setMessage(R.string.dialog_logout_message)
+                .setPositiveButton(R.string.yes_btn, (dialog, which) -> performLogout())
+                .setNegativeButton(R.string.cancel_btn, (dialog, which) -> dialog.dismiss())
                 .show();
     }
 
@@ -130,15 +118,15 @@ public class SettingActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
 
-        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.msg_logged_out, Toast.LENGTH_SHORT).show();
     }
 
     // --- نافذة حول التطبيق ---
     private void showAboutDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("About NovaMart")
-                .setMessage("NovaMart App\nVersion 1.0.0\n\nYour premier shopping destination.")
-                .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                .setTitle(R.string.dialog_about_title)
+                .setMessage(R.string.dialog_about_message)
+                .setPositiveButton(R.string.ok_btn, (dialog, which) -> dialog.dismiss())
                 .show();
     }
     private void showLanguageDialog() {

@@ -55,7 +55,7 @@ Register extends AppCompatActivity {
         tvTermsLink.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "Terms & Conditions clicked", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), R.string.msg_terms, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -68,27 +68,27 @@ Register extends AppCompatActivity {
                 String confirmPassword = etConfirmPassword.getText().toString().trim();
 
                 if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                    Toast.makeText(getApplicationContext(), "Please fill all fields", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_fill_fields, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    Toast.makeText(getApplicationContext(), "Please enter a valid email", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_valid_email, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (password.length() < 6) {
-                    Toast.makeText(getApplicationContext(), "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_short_password, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!password.equals(confirmPassword)) {
-                    Toast.makeText(getApplicationContext(), "Passwords do not match", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_password_mismatch, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!cbTerms.isChecked()) {
-                    Toast.makeText(getApplicationContext(), "Please agree to Terms & Conditions", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_agree_terms, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -128,7 +128,7 @@ Register extends AppCompatActivity {
                     @Override
                     public void onComplete(Task<Void> task) {
                         mAuth.signOut();
-                        Toast.makeText(Register.this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Register.this, R.string.msg_account_created, Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(Register.this, Login.class));
                         finish();
                     }

@@ -265,5 +265,40 @@
     <string name="details_products">Products</string>
     <string name="ok_btn">OK</string>
 
+    <string name="msg_enter_email">Enter your email first</string>
+    <string name="msg_reset_sent">Check your email to reset your password</string>
+    <string name="msg_fill_fields">Please fill all fields</string>
+    <string name="msg_valid_email">Please enter a valid email</string>
+    <string name="msg_login_ok">Login successful!</string>
+    <string name="msg_google">Google Sign-In clicked</string>
+    <string name="msg_facebook">Facebook Sign-In clicked</string>
+    <string name="msg_terms">Terms &amp; Conditions clicked</string>
+    <string name="msg_short_password">Password must be at least 6 characters</string>
+    <string name="msg_password_mismatch">Passwords do not match</string>
+    <string name="msg_agree_terms">Please agree to Terms &amp; Conditions</string>
+    <string name="msg_account_created">Account created successfully!</string>
+    <string name="msg_light_on">Light Mode Enabled</string>
+    <string name="msg_dark_on">Dark Mode Enabled</string>
+    <string name="msg_account_settings">Account Settings</string>
+    <string name="msg_notification_settings">Notification Settings</string>
+    <string name="msg_privacy">Privacy &amp; Security</string>
+    <string name="msg_currency">Currency: USD ($)</string>
+    <string name="dialog_logout_title">Log Out</string>
+    <string name="dialog_logout_message">Are you sure you want to log out?</string>
+    <string name="yes_btn">Yes</string>
+    <string name="cancel_btn">Cancel</string>
+    <string name="msg_logged_out">Logged out successfully</string>
+    <string name="dialog_about_title">About NovaMart</string>
+    <string name="dialog_about_message">NovaMart App\nVersion 1.0.0\n\nYour premier shopping destination.</string>
+    <string name="guest_user">Guest User</string>
+    <string name="msg_no_address">No address saved yet</string>
+    <string name="msg_add_phone">Add a phone number</string>
+    <string name="msg_add_address_first">Please add a shipping address first</string>
+    <string name="msg_no_addresses">No addresses yet. Add your first address!</string>
+    <string name="msg_address_updated">Address updated successfully!</string>
+    <string name="msg_address_saved">Address saved successfully!</string>
+    <string name="msg_no_orders">No orders here</string>
+
+
 
 </resources>

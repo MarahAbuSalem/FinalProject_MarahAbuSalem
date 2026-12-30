@@ -301,18 +301,12 @@
                     android:textColor="@color/black"
                     android:textSize="15sp"
                     android:textStyle="bold"/>
-                <ImageView
+                <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/iv_dark_mode_switch"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:src="@drawable/ic_radio_off"
-                    app:tint="@color/gray_text"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="Dark Mode Switch"
-                    />
+                    android:layout_centerVertical="true" />
             </RelativeLayout>
             <RelativeLayout
                 android:id="@+id/item_about"

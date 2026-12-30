@@ -92,7 +92,7 @@ public class MyOrdersActivity extends AppCompatActivity {
         listViewOrders.setAdapter(adapter);
 
         if (filtered.isEmpty()) {
-            Toast.makeText(this, "No orders here", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.msg_no_orders, Toast.LENGTH_SHORT).show();
         }
     }
 

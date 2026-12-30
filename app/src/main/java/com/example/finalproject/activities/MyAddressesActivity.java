@@ -60,7 +60,7 @@ public class MyAddressesActivity extends AppCompatActivity {
             public void onAddressesLoaded(ArrayList<Address> addresses) {
                 addressList = addresses;
                 if (addressList.isEmpty()) {
-                    Toast.makeText(MyAddressesActivity.this, "No addresses yet. Add your first address!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MyAddressesActivity.this, R.string.msg_no_addresses, Toast.LENGTH_SHORT).show();
                 }
                 adapter = new AddressAdapter(MyAddressesActivity.this, addressList);
                 listViewAddresses.setAdapter(adapter);

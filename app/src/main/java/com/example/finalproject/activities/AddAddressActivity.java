@@ -62,7 +62,7 @@ public class AddAddressActivity extends AppCompatActivity {
                 String phoneNumber = etPhoneNumber.getText().toString().trim();
 
                 if (fullName.isEmpty() || streetAddress.isEmpty() || city.isEmpty() || phoneNumber.isEmpty()) {
-                    Toast.makeText(getApplicationContext(), "Please fill all fields", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_fill_fields, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -80,13 +80,13 @@ public class AddAddressActivity extends AppCompatActivity {
                     // وضع التعديل: نحدث العنوان الموجود بنفس الـ id القديم
                     Address updatedAddress = new Address(editingAddressId, label, fullName, streetAddress, city, phoneNumber, isDefault);
                     addressManager.updateAddress(updatedAddress);
-                    Toast.makeText(getApplicationContext(), "Address updated successfully!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_address_updated, Toast.LENGTH_SHORT).show();
                 } else {
                     // وضع الإضافة: عنوان جديد كلياً برقم جديد
                     int newId = (int) System.currentTimeMillis();
                     Address newAddress = new Address(newId, label, fullName, streetAddress, city, phoneNumber, isDefault);
                     addressManager.addAddress(newAddress);
-                    Toast.makeText(getApplicationContext(), "Address saved successfully!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.msg_address_saved, Toast.LENGTH_SHORT).show();
                 }
 
                 finish();
