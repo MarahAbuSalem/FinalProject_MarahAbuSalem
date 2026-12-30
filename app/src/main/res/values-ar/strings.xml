@@ -148,4 +148,11 @@
     <string name="reviews_count">" (%1$d تقييم)"</string>
     <string name="cart_title">سلتك (%1$d)</string>
     <string name="cart_empty">سلتك فارغة!</string>
+    <string name="order_number">طلب رقم %1$s</string>
+    <string name="order_total">الإجمالي: %1$s (عدد القطع: %2$d)</string>
+    <string name="details_date">التاريخ</string>
+    <string name="details_status">الحالة</string>
+    <string name="details_payment">طريقة الدفع</string>
+    <string name="details_products">المنتجات</string>
+    <string name="ok_btn">حسناً</string>
 </resources>

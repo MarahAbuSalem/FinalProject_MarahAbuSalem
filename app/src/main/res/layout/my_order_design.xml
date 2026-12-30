@@ -138,6 +138,7 @@
                 android:textSize="12sp"/>
 
             <TextView
+                android:id="@+id/tvViewDetails"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/view_details_text"

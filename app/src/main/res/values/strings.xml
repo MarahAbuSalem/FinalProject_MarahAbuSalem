@@ -257,5 +257,13 @@
     <string name="cart_title">Your Cart (%1$d)</string>
     <string name="cart_empty">Your cart is empty!</string>
 
+    <string name="order_number">Order #%1$s</string>
+    <string name="order_total">Total: %1$s (%2$d items)</string>
+    <string name="details_date">Date</string>
+    <string name="details_status">Status</string>
+    <string name="details_payment">Payment</string>
+    <string name="details_products">Products</string>
+    <string name="ok_btn">OK</string>
+
 
 </resources>

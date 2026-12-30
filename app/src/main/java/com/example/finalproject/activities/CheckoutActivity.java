@@ -218,7 +218,7 @@ public class CheckoutActivity extends AppCompatActivity {
                 newId,
                 orderId,
                 orderDate,
-                itemCount > 1 ? "Multiple Items" : "1 Item",
+                getProductsText(),
                 selectedPaymentMethod,
                 subtotal,
                 total,
@@ -228,6 +228,18 @@ public class CheckoutActivity extends AppCompatActivity {
         );
 
         orderManager.addOrder(newOrder);
+    }
+
+    private String getProductsText() {
+        String text = "";
+        for (com.example.finalproject.models.CartItem item
+                : com.example.finalproject.utils.CartManager.getCartList()) {
+            if (!text.isEmpty()) {
+                text += "\n";
+            }
+            text += item.getName() + " x" + item.getQuantity();
+        }
+        return text;
     }
 
     private int generateId() {
