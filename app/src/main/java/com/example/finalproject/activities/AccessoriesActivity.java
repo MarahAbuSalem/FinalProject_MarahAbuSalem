@@ -1,233 +1,181 @@
+
 package com.example.finalproject.activities;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.ListView;
-import android.widget.TextView;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.finalproject.R;
+import com.example.finalproject.adapters.ProductAdapter;
+import com.example.finalproject.models.Product;
+
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-
-import com.example.finalproject.R;
-import com.example.finalproject.adapters.AccessoriesAdapter;
-import com.example.finalproject.models.Accessories;
-
-import java.util.ArrayList;
-
 public class AccessoriesActivity extends AppCompatActivity {
 
-    ListView listAccessories;
+    RecyclerView rv;
+    ArrayList<Product> products;
+    ArrayList<Product> originalProducts;
+    ProductAdapter productAdapter;
 
-    ImageView imageAccessoriesBack;
-    ImageView imageAccessoriesSearch;
-    ImageView imageAccessoriesFilter;
-    ImageView ivCategories;
-
-    TextView tvCategories;
-
-    ArrayList<Accessories> accessoriesArrayList;
-    ArrayList<Accessories> originalAccessoriesList;
-    AccessoriesAdapter accessoriesAdapter;
+    ImageView imageAccessoriesBack,
+            imageAccessoriesSearch,
+            imageAccessoriesFilter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_accessories);
 
-        // ربط عناصر الصفحة
-        listAccessories = findViewById(R.id.listAccessories);
+        rv = findViewById(R.id.rv);
+
         imageAccessoriesBack = findViewById(R.id.imageAccessoriesBack);
         imageAccessoriesSearch = findViewById(R.id.imageAccessoriesSearch);
         imageAccessoriesFilter = findViewById(R.id.imageAccessoriesFilter);
-        accessoriesArrayList = new ArrayList<>();
-        originalAccessoriesList = new ArrayList<>();
 
+        products = new ArrayList<>();
 
-        accessoriesArrayList.add(
-                new Accessories(
-                        1,
-                        "Leather Bag",
-                        5,
-                        65f,
-                        R.drawable.img_elegant_shoulder_bag
-                )
-        );
-        accessoriesArrayList.add(
-                new Accessories(
-                        2,
-                        "Rose Gold Watch",
-                        5,
-                        120f,
-                        R.drawable.rose_gold_watch
-                )
-        );
+        products.add(new Product(401, "Leather Bag", 65, 5,
+                "img_elegant_shoulder_bag", "Accessories"));
 
+        products.add(new Product(402, "Rose Gold Watch", 120, 5,
+                "rose_gold_watch", "Accessories"));
 
-        accessoriesArrayList.add(
-                new Accessories(
-                        3,
-                        "Sunglasses",
-                        4,
-                        35f,
-                        R.drawable.product_sunglasses
-                )
-        );
+        products.add(new Product(403, "Sunglasses", 35, 4,
+                "product_sunglasses", "Accessories"));
 
-        accessoriesArrayList.add(
-                new Accessories(
-                        4,
-                        "Necklace",
-                        5,
-                        55f,
-                        R.drawable.necklace
-                )
-        );
+        products.add(new Product(404, "Necklace", 55, 5,
+                "necklace", "Accessories"));
 
+        products.add(new Product(405, "Bridal Tiara", 80, 5,
+                "bridal_tiara", "Accessories"));
 
-        accessoriesArrayList.add(
-                new Accessories(
-                        5,
-                        "Bridal Tiara",
-                        5,
-                        80f,
-                        R.drawable.bridal_tiara
-                )
-        );
+        products.add(new Product(406, "Scrunchie", 8, 4,
+                "scrunchie", "Accessories"));
 
-        accessoriesArrayList.add(
-                new Accessories(
-                        6,
-                        "Scrunchie",
-                        4,
-                        8f,
-                        R.drawable.scrunchie
-                )
-        );
-        accessoriesArrayList.add(
-                new Accessories(
-                        7,
-                        "Cap",
-                        4,
-                        20f,
-                        R.drawable.cap
-                )
-        );
-        originalAccessoriesList.addAll(accessoriesArrayList);
+        products.add(new Product(407, "Cap", 20, 4,
+                "cap", "Accessories"));
 
-        accessoriesAdapter = new AccessoriesAdapter(
+        originalProducts = new ArrayList<>(products);
+
+        productAdapter = new ProductAdapter(
+                products, AccessoriesActivity.this);
+
+        rv.setLayoutManager(new LinearLayoutManager(
                 AccessoriesActivity.this,
-                accessoriesArrayList
-        );
+                RecyclerView.VERTICAL, false));
 
-
-        listAccessories.setAdapter(accessoriesAdapter);
+        rv.setAdapter(productAdapter);
 
         imageAccessoriesBack.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
+            public void onClick(View v) {
                 finish();
             }
         });
+
         imageAccessoriesFilter.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-
-                new AlertDialog.Builder(AccessoriesActivity.this)
-                        .setTitle("Filter")
-                        .setItems(new String[]{
-                                "All",
-                                "Price: Low to High",
-                                "Price: High to Low"
-                        }, (dialog, which) -> {
-
-                            if (which == 0) {
-
-                                accessoriesArrayList.clear();
-                                accessoriesArrayList.addAll(originalAccessoriesList);
-                                accessoriesAdapter.notifyDataSetChanged();
-
-                            } else if (which == 1) {
-
-                                Collections.sort(
-                                        accessoriesArrayList,
-                                        Comparator.comparing(Accessories::getPrice)
-                                );
-
-                                accessoriesAdapter.notifyDataSetChanged();
-
-                            } else {
-
-                                Collections.sort(
-                                        accessoriesArrayList,
-                                        (a1, a2) -> Float.compare(a2.getPrice(), a1.getPrice())
-                                );
-
-                                accessoriesAdapter.notifyDataSetChanged();
-
-                            }
-
-                        })
-                        .show();
-
+            public void onClick(View v) {
+                showFilterDialog();
             }
         });
+
         imageAccessoriesSearch.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-
-                EditText editText = new EditText(AccessoriesActivity.this);
-
-                new AlertDialog.Builder(AccessoriesActivity.this)
-                        .setTitle("Search Product")
-                        .setView(editText)
-
-                        .setPositiveButton("Search", (dialog, which) -> {
-
-                            String searchText = editText.getText().toString().trim();
-
-                            ArrayList<Accessories> searchList = new ArrayList<>();
-
-                            for (Accessories item : originalAccessoriesList) {
-
-                                if (item.getName().toLowerCase()
-                                        .contains(searchText.toLowerCase())) {
-
-                                    searchList.add(item);
-                                }
-                            }
-
-                            if (searchList.isEmpty()) {
-
-                                Toast.makeText(
-                                        AccessoriesActivity.this,
-                                        "No products found",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                            } else {
-
-                                accessoriesArrayList.clear();
-                                accessoriesArrayList.addAll(searchList);
-                                accessoriesAdapter.notifyDataSetChanged();
-                            }
-
-                        })
-
-                        .setNegativeButton("Cancel", null)
-                        .show();
-
+            public void onClick(View v) {
+                showSearchDialog();
             }
         });
+    }
 
+    private void showFilterDialog() {
 
+        String[] options = {
+                "All",
+                "Price: Low to High",
+                "Price: High to Low"
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle("Filter")
+                .setItems(options, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        if (which == 0) {
+                            products.clear();
+                            products.addAll(originalProducts);
+
+                        } else {
+
+                            Collections.sort(products, new Comparator<Product>() {
+                                @Override
+                                public int compare(Product a, Product b) {
+                                    return Double.compare(a.getPrice(), b.getPrice());
+                                }
+                            });
+
+                            if (which == 2) {
+                                Collections.reverse(products);
+                            }
+                        }
+
+                        productAdapter.notifyDataSetChanged();
+                    }
+                })
+                .show();
+    }
+
+    private void showSearchDialog() {
+
+        final EditText editText = new EditText(this);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Search Product")
+                .setView(editText)
+                .setPositiveButton("Search", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        String text = editText.getText()
+                                .toString().trim().toLowerCase();
+
+                        ArrayList<Product> result = new ArrayList<>();
+
+                        for (Product product : originalProducts) {
+                            if (product.getName().toLowerCase().contains(text)) {
+                                result.add(product);
+                            }
+                        }
+
+                        if (result.isEmpty()) {
+
+                            Toast.makeText(
+                                    AccessoriesActivity.this,
+                                    "No products found",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+
+                        } else {
+
+                            products.clear();
+                            products.addAll(result);
+                            productAdapter.notifyDataSetChanged();
+                        }
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }
