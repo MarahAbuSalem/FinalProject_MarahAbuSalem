@@ -26,6 +26,7 @@ public class SplashScreen extends AppCompatActivity {
         SharedPreferences sharedPreferences = getSharedPreferences("app_settings", MODE_PRIVATE);
         boolean night = sharedPreferences.getBoolean("is_night_mode", false);
         AppCompatDelegate.setDefaultNightMode(night ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash_screen);
@@ -35,7 +36,6 @@ public class SplashScreen extends AppCompatActivity {
         logo = findViewById(R.id.imgLogo);
 
         Animation animation = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.scale);
-
         logo.startAnimation(animation);
 
         new Handler().postDelayed(new Runnable() {

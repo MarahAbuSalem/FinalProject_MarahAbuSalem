@@ -1,5 +1,6 @@
 package com.example.finalproject.activities;
 
+import java.util.Locale;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -12,16 +13,15 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Locale;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
+import com.example.finalproject.db.FavoriteDB;
 import com.example.finalproject.models.CartItem;
-import com.example.finalproject.utils.CartManager;
-import com.example.finalproject.utils.FavoriteManager;
-import com.example.finalproject.models.Product;
+import com.example.finalproject.db.CartDB;
+import com.example.finalproject.models.Favorite;
 
 public class ProductDetailsActivity extends AppCompatActivity {
 
@@ -36,11 +36,16 @@ public class ProductDetailsActivity extends AppCompatActivity {
     private TextView selectedSizeView = null;
     private TextView selectedStorageView = null;
 
+    FavoriteDB favoriteDB;
+    CartDB cartDB;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_product_details);
+        favoriteDB = new FavoriteDB(this);
+        cartDB = new CartDB(this);
         initViews();
         receiveDataFromAdapters();
         setupClickListeners();
@@ -301,7 +306,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
         if (btn_star != null) btn_star.setOnClickListener(v -> showRatingDialog());
         if (product_rating != null) product_rating.setOnClickListener(v -> showRatingDialog());
 
-        // إضافة للمفضلة والانتقال لشاشة FavoritesActivity
+        // إضافة للمفضلة باستخدام SQLite (FavoriteDB) والانتقال لشاشة FavoriteActivity
         btn_fav.setOnClickListener(v -> {
             int productId = getIntent().getIntExtra("product_id", 0);
             String name = product_name.getText().toString();
@@ -309,14 +314,18 @@ public class ProductDetailsActivity extends AppCompatActivity {
             int image = getIntent().getIntExtra("product_image", R.drawable.ic_launcher_background);
             float rating = extractRating();
 
-            Product product = new Product(productId, name, price, image, rating);
-            FavoriteManager.addToFavorites(product);
-
-            Toast.makeText(ProductDetailsActivity.this, "Added to Favorites!", Toast.LENGTH_SHORT).show();
+            if (!favoriteDB.isFavorite(name)) {
+                Favorite favorite = new Favorite(productId, name, price, image, rating);
+                favoriteDB.insertFavorite(favorite);
+                Toast.makeText(ProductDetailsActivity.this, "Added to Favorites!", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(ProductDetailsActivity.this, "Already in Favorites!", Toast.LENGTH_SHORT).show();
+            }
 
             Intent intent = new Intent(ProductDetailsActivity.this, FavoriteActivity.class);
             startActivity(intent);
         });
+
 
         // زيادة/نقصان الكمية
         plusItem.setOnClickListener(v -> {
@@ -331,20 +340,20 @@ public class ProductDetailsActivity extends AppCompatActivity {
             }
         });
 
-        // إضافة للسلة
+        // إضافة للسلة باستخدام SQLite (CartDB)
         add_to_cart.setOnClickListener(v -> {
-            int productId = getIntent().getIntExtra("product_id",0);
+            int productId = getIntent().getIntExtra("product_id", 0);
             String name = product_name.getText().toString();
             String price = product_price.getText().toString();
             int image = getIntent().getIntExtra("product_image", R.drawable.ic_launcher_background);
 
             CartItem cartItem = new CartItem(productId, name, price, image, quantity);
-            CartManager.addToCart(cartItem);
+            cartDB.insertToCart(cartItem);
 
             Toast.makeText(ProductDetailsActivity.this, "Added (" + quantity + ") to Cart!", Toast.LENGTH_SHORT).show();
         });
 
-        // الشراء المباشر والذهاب للـ Checkout
+        // Checkout الشراء المباشر والذهاب للـ 
         buy_now.setOnClickListener(v -> {
             double cleanPrice = extractPriceAsDouble();
             double subtotalAmount = cleanPrice * quantity;
@@ -381,10 +390,6 @@ public class ProductDetailsActivity extends AppCompatActivity {
 
             // 1. تحديث التقييم في الشاشة الحالية
             product_rating.setText(String.valueOf(newRating));
-
-            //2.تحديث التقييم في شاشة المفضلة باستخدام ID
-            String productName = getIntent().getStringExtra("product_name");
-            FavoriteManager.updateRating(productName, newRating);
 
             Toast.makeText(ProductDetailsActivity.this, "Rating updated!", Toast.LENGTH_SHORT).show();
         });

@@ -16,7 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.finalproject.R;
 import com.example.finalproject.activities.ProductDetailsActivity;
 import com.example.finalproject.models.Product;
-import com.example.finalproject.utils.FavoriteManager;
+import com.example.finalproject.db.FavoriteDB;
+import com.example.finalproject.models.Favorite;
 
 import java.util.ArrayList;
 
@@ -24,10 +25,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
     ArrayList<Product> arrayList;
     Activity activity;
+    FavoriteDB favoriteDB;
 
     public ProductAdapter(ArrayList<Product> arrayList, Activity activity) {
         this.arrayList = arrayList;
         this.activity = activity;
+        this.favoriteDB = new FavoriteDB(activity);
     }
 
     @NonNull
@@ -46,16 +49,33 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         holder.name_product.setText(product.getName());
         holder.price_product.setText("$" + product.getPrice());
         holder.rating_product.setText(String.valueOf(product.getRating()));
-        // RecyclerView يعيد استخدام العناصر، لذلك نرجع القلب لشكله الأصلي
-        holder.fav_product.setImageResource(R.drawable.ic_favorite);
+
+        // تحديث شكل القلب حسب وجوده في SQLite
+        if (favoriteDB.isFavorite(product.getName())) {
+            holder.fav_product.setImageResource(R.drawable.ic_favorite_red);
+        } else {
+            holder.fav_product.setImageResource(R.drawable.ic_favorite);
+        }
+
+
 
         holder.fav_product.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((ImageView) v).setImageResource(R.drawable.ic_favorite_red);
-                product.setImage(image);
-                FavoriteManager.addToFavorites(product);
-                Toast.makeText(activity, "Added to Favorites", Toast.LENGTH_SHORT).show();
+                if (!favoriteDB.isFavorite(product.getName())) {
+                    Favorite favorite = new Favorite(
+                            product.getId(),
+                            product.getName(),
+                            "$" + product.getPrice(),
+                            image,
+                            product.getRating()
+                    );
+                    favoriteDB.insertFavorite(favorite);
+                    ((ImageView) v).setImageResource(R.drawable.ic_favorite_red);
+                    Toast.makeText(activity, "Added to Favorites", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(activity, "Already in Favorites", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 

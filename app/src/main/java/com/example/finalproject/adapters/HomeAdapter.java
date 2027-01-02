@@ -10,9 +10,9 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.finalproject.models.Product;
-import com.example.finalproject.utils.FavoriteManager;
+import com.example.finalproject.models.Favorite;
 import com.example.finalproject.activities.ProductDetailsActivity;
+import com.example.finalproject.db.FavoriteDB;
 import com.example.finalproject.R;
 import com.example.finalproject.models.Home;
 
@@ -23,6 +23,7 @@ public class HomeAdapter extends BaseAdapter {
     Context context;
     ArrayList<Home> homeArrayList;
     LayoutInflater inflater;
+    FavoriteDB favoriteDB;
 
     public HomeAdapter(
             Context context,
@@ -31,6 +32,7 @@ public class HomeAdapter extends BaseAdapter {
 
         this.context = context;
         this.homeArrayList = homeArrayList;
+        this.favoriteDB = new FavoriteDB(context);
 
         inflater = (LayoutInflater)
                 context.getSystemService(
@@ -98,30 +100,34 @@ public class HomeAdapter extends BaseAdapter {
                 String.valueOf(home.getRating())
         );
 
-        Product product = new Product(
-                home.getId(),
-                home.getName(),
-                String.valueOf(home.getPrice()),
-                home.getImage(),
-                home.getRating()
-        );
-
         imageFavorite.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                imageFavorite.setImageResource(R.drawable.ic_favorite_red);
-
-                FavoriteManager.addToFavorites(product);
-
-                Toast.makeText(
-                        context,
-                        "Added to Favorites",
-                        Toast.LENGTH_SHORT
-                ).show();
-
+                if (!favoriteDB.isFavorite(home.getName())) {
+                    Favorite favorite = new Favorite(
+                            home.getId(),
+                            home.getName(),
+                            "$" + home.getPrice(),
+                            home.getImage(),
+                            home.getRating()
+                    );
+                    favoriteDB.insertFavorite(favorite);
+                    imageFavorite.setImageResource(R.drawable.ic_favorite_red);
+                    Toast.makeText(
+                            context,
+                            "Added to Favorites",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                } else {
+                    Toast.makeText(
+                            context,
+                            "Already in Favorites",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
         });
+
 
         root.setOnClickListener(new View.OnClickListener() {
             @Override

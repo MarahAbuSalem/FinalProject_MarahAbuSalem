@@ -2,20 +2,16 @@ package com.example.finalproject.adapters;
 
 
 import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.example.finalproject.activities.CartActivity;
-import com.example.finalproject.activities.ProductDetailsActivity;
 import com.example.finalproject.R;
+import com.example.finalproject.db.CartDB;
 import com.example.finalproject.models.CartItem;
-import com.example.finalproject.utils.CartManager;
 
 import java.util.ArrayList;
 
@@ -29,11 +25,13 @@ public class CartAdapter extends BaseAdapter {
 
     private OnCartChangeListener listener;
     LayoutInflater inflater;
+    CartDB cartDB;
 
     public CartAdapter(Context context, ArrayList<CartItem> cartList, OnCartChangeListener listener){
         this.context=context;
         this.cartList=cartList;
         this.listener = listener;
+        this.cartDB = new CartDB(context); 
         inflater=(LayoutInflater)context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
     }
     public int getCount(){
@@ -62,26 +60,31 @@ public class CartAdapter extends BaseAdapter {
         product_price.setText(cartList.get(position).getPrice()+"");
         quantity.setText(cartList.get(position).getQuantity()+"");
 
-        if(minusItem != null){
-            minusItem.setOnClickListener(v ->{
-                if(cartList.get(position).getQuantity() > 1) {
-                    cartList.get(position).setQuantity(cartList.get(position).getQuantity() - 1);
+        if (minusItem != null) {
+            minusItem.setOnClickListener(v -> {
+                if (cartList.get(position).getQuantity() > 1) {
+                    int newQty = cartList.get(position).getQuantity() - 1;
+                    cartList.get(position).setQuantity(newQty);
+                    cartDB.updateQuantity(cartList.get(position).getId(), newQty); // تحديث في SQLite
                     notifyDataSetChanged();
                     if (listener != null) listener.onItemChanged();
                 }
             });
         }
 
-        if(plusItem != null){
-            plusItem.setOnClickListener(v ->{
-                cartList.get(position).setQuantity(cartList.get(position).getQuantity() + 1);
+        if (plusItem != null) {
+            plusItem.setOnClickListener(v -> {
+                int newQty = cartList.get(position).getQuantity() + 1;
+                cartList.get(position).setQuantity(newQty);
+                cartDB.updateQuantity(cartList.get(position).getId(), newQty); // تحديث في SQLite
                 notifyDataSetChanged();
                 if (listener != null) listener.onItemChanged();
             });
         }
 
-        if(deleteItem != null){
-            deleteItem.setOnClickListener(v ->{
+        if (deleteItem != null) {
+            deleteItem.setOnClickListener(v -> {
+                cartDB.deleteFromCart(cartList.get(position).getId()); // حذف من SQLite
                 cartList.remove(position);
                 notifyDataSetChanged();
                 if (listener != null) listener.onItemChanged();

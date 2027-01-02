@@ -7,16 +7,16 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
 import com.example.finalproject.adapters.CartAdapter;
 import com.example.finalproject.models.CartItem;
-import com.example.finalproject.utils.CartManager;
+import com.example.finalproject.db.CartDB;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 
 public class CartActivity extends AppCompatActivity {
@@ -27,6 +27,10 @@ public class CartActivity extends AppCompatActivity {
     Button btnCheckout;
     ImageView btnBack;
 
+    CartDB cartDB;
+    ArrayList<CartItem> cartItems = new ArrayList<>();
+
+
     double subtotalPrice = 0.0;
     double shippingFee = 10.00; // قيمة الشحن الثابتة
 
@@ -34,6 +38,8 @@ public class CartActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cart);
+
+        cartDB = new CartDB(this);
 
         initViews();
         setupListView();
@@ -45,15 +51,16 @@ public class CartActivity extends AppCompatActivity {
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
         }
+
         // زر الـ Checkout للانتقال لصفحة الدفع
         if (btnCheckout != null) {
             btnCheckout.setOnClickListener(v -> {
-                if (CartManager.getCartList().isEmpty()) {
+                if (cartItems.isEmpty()) {
                     Toast.makeText(CartActivity.this, R.string.cart_empty, Toast.LENGTH_SHORT).show();
                     return;
                 }
                 int totalItems = 0;
-                for (CartItem item : CartManager.getCartList()) {
+                for (CartItem item : cartItems) {
                     totalItems += item.getQuantity();
                 }
 
@@ -62,11 +69,11 @@ public class CartActivity extends AppCompatActivity {
                 intent.putExtra("shipping_price", shippingFee);
                 intent.putExtra("item_count", totalItems);
 
-
                 startActivity(intent);
             });
         }
     }
+
 
 
     @Override
@@ -86,7 +93,7 @@ public class CartActivity extends AppCompatActivity {
     }
 
     private void setupListView() {
-        ArrayList<CartItem> cartItems = CartManager.getCartList();
+        cartItems = cartDB.getAllItems();
 
         cartAdapter = new CartAdapter(this, cartItems, new CartAdapter.OnCartChangeListener() {
             @Override
@@ -99,16 +106,14 @@ public class CartActivity extends AppCompatActivity {
         }
     }
 
+
     // دالة تحديث حسابات الأسعار على الشاشة
     public void updateCartSummary() {
-
-        ArrayList<CartItem> items = CartManager.getCartList();
-
         int totalItemCount = 0;
         subtotalPrice = 0.0;
 
         // حساب عدد العناصر الكلي والمجموع الفرعي
-        for (CartItem item : items) {
+        for (CartItem item : cartItems) {
             totalItemCount += item.getQuantity();
             double itemPrice = parsePriceToDouble(item.getPrice());
             subtotalPrice += (itemPrice * item.getQuantity());
@@ -132,12 +137,16 @@ public class CartActivity extends AppCompatActivity {
             if (tvTotal != null) tvTotal.setText("$0.00");
         }
     }
+
     private void refreshCartData() {
+        cartItems.clear();
+        cartItems.addAll(cartDB.getAllItems());
         if (cartAdapter != null) {
             cartAdapter.notifyDataSetChanged();
         }
         updateCartSummary();
     }
+
     private double parsePriceToDouble(String priceStr) {
         try {
             if (priceStr != null) {

@@ -10,8 +10,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.finalproject.models.Product;
-import com.example.finalproject.utils.FavoriteManager;
+import com.example.finalproject.models.Favorite;
+import com.example.finalproject.db.FavoriteDB;
 
 import com.example.finalproject.activities.ProductDetailsActivity;
 import com.example.finalproject.R;
@@ -24,6 +24,7 @@ public class AccessoriesAdapter extends BaseAdapter {
     Context context;
     ArrayList<Accessories> accessoriesArrayList;
     LayoutInflater inflater;
+    FavoriteDB favoriteDB;
 
     public AccessoriesAdapter(
             Context context,
@@ -32,6 +33,7 @@ public class AccessoriesAdapter extends BaseAdapter {
 
         this.context = context;
         this.accessoriesArrayList = accessoriesArrayList;
+        this.favoriteDB = new FavoriteDB(context);
 
         inflater = (LayoutInflater)
                 context.getSystemService(
@@ -98,30 +100,35 @@ public class AccessoriesAdapter extends BaseAdapter {
         tvAccessoriesRating.setText(
                 String.valueOf(accessories.getRating())
         );
-        Product product = new Product(
-                accessories.getId(),
-                accessories.getName(),
-                String.valueOf(accessories.getPrice()),
-                accessories.getImage(),
-                accessories.getRating()
-        );
-
+  
         imageFavorite.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                imageFavorite.setImageResource(R.drawable.ic_favorite_red);
-
-                FavoriteManager.addToFavorites(product);
-
-                Toast.makeText(
-                        context,
-                        "Added to Favorites",
-                        Toast.LENGTH_SHORT
-                ).show();
-
+                if (!favoriteDB.isFavorite(accessories.getName())) {
+                    Favorite favorite = new Favorite(
+                            accessories.getId(),
+                            accessories.getName(),
+                            "$" + accessories.getPrice(),
+                            accessories.getImage(),
+                            accessories.getRating()
+                    );
+                    favoriteDB.insertFavorite(favorite);
+                    imageFavorite.setImageResource(R.drawable.ic_favorite_red);
+                    Toast.makeText(
+                            context,
+                            "Added to Favorites",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                } else {
+                    Toast.makeText(
+                            context,
+                            "Already in Favorites",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
         });
+
 
         root.setOnClickListener(new View.OnClickListener() {
             @Override

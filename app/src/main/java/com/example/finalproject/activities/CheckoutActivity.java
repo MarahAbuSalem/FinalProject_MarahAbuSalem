@@ -8,7 +8,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -17,6 +16,8 @@ import com.example.finalproject.models.Address;
 import com.example.finalproject.models.MyOrder;
 import com.example.finalproject.utils.AddressManager;
 import com.example.finalproject.utils.OrderManager;
+import com.example.finalproject.models.CartItem;
+import com.example.finalproject.db.CartDB;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -35,6 +36,8 @@ public class CheckoutActivity extends AppCompatActivity {
     TextView tvSubtotal, tvShipping, tvTotal;
     Button btnPlaceOrder;
 
+    CartDB cartDB;
+
     double subtotal = 0.0;
     double shipping = 10.00;
     double total = 0.0;
@@ -52,6 +55,8 @@ public class CheckoutActivity extends AppCompatActivity {
 
         addressManager = new AddressManager(this);
         orderManager = new OrderManager(this);
+
+        cartDB = new CartDB(this);
 
         initViews();
         receivePricesAndCalculate();
@@ -175,7 +180,7 @@ public class CheckoutActivity extends AppCompatActivity {
                 createAndSaveOrder();
 
                 // مسح السلة بعد نجاح الطلب مباشرة
-                com.example.finalproject.utils.CartManager.clearCart();
+                cartDB.clearCart();
 
                 // الانتقال الفعلي لصفحة نجاح الطلب
                 Intent intent = new Intent(CheckoutActivity.this, OrderSuccessActivity.class);
@@ -232,8 +237,7 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private String getProductsText() {
         String text = "";
-        for (com.example.finalproject.models.CartItem item
-                : com.example.finalproject.utils.CartManager.getCartList()) {
+        for (CartItem item : cartDB.getAllItems()) {
             if (!text.isEmpty()) {
                 text += "\n";
             }
