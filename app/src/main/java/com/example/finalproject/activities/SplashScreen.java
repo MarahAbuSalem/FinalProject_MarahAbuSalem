@@ -23,8 +23,8 @@ public class SplashScreen extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // تطبيق الوضع الليلي المحفوظ
-        SharedPreferences prefs = getSharedPreferences("app_settings", MODE_PRIVATE);
-        boolean night = prefs.getBoolean("is_night_mode", false);
+        SharedPreferences sharedPreferences = getSharedPreferences("app_settings", MODE_PRIVATE);
+        boolean night = sharedPreferences.getBoolean("is_night_mode", false);
         AppCompatDelegate.setDefaultNightMode(night ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);

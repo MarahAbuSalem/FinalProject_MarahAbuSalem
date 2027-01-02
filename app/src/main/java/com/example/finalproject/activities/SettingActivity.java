@@ -52,13 +52,13 @@ public class SettingActivity extends AppCompatActivity {
 
     // --- 1. تفعيل وإيقاف الـ Dark Mode ---
     private void setupDarkModeToggle() {
-        final SharedPreferences prefs = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        btnDarkMode.setChecked(prefs.getBoolean(KEY_NIGHT_MODE, false));
+        final SharedPreferences sharedPreferences = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        btnDarkMode.setChecked(sharedPreferences.getBoolean(KEY_NIGHT_MODE, false));
 
         btnDarkMode.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                prefs.edit().putBoolean(KEY_NIGHT_MODE, isChecked).apply();
+                sharedPreferences.edit().putBoolean(KEY_NIGHT_MODE, isChecked).apply();
                 AppCompatDelegate.setDefaultNightMode(isChecked
                         ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
             }
