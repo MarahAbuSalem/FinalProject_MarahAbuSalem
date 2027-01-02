@@ -1,145 +1,60 @@
 package com.example.finalproject.activities;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.ListView;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-
-import com.example.finalproject.R;
-import com.example.finalproject.adapters.ElectronicsAdapter;
-import com.example.finalproject.models.Electronics;
-import androidx.appcompat.app.AlertDialog;
-import java.util.Collections;
-import java.util.Comparator;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
-import java.util.ArrayList;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.finalproject.R;
+import com.example.finalproject.adapters.ProductAdapter;
+import com.example.finalproject.models.Product;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 
 public class ElectronicsActivity extends AppCompatActivity {
 
-    ListView listElectronics;
-
-    ImageView imageElectronicsBack;
-    ImageView ivCategories;
-    ImageView imageElectronicsFilter;
-    ImageView imageElectronicsSearch;
-
-    ArrayList<Electronics> electronicsArrayList;
-    ArrayList<Electronics> originalElectronicsList;
-    ElectronicsAdapter electronicsAdapter;
+    RecyclerView rv;
+    ImageView imageElectronicsBack, imageElectronicsFilter, imageElectronicsSearch;
+    ArrayList<Product> products;
+    ArrayList<Product> originalProducts;
+    ProductAdapter productAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_electronics);
 
-        // ربط عناصر الواجهة
-        listElectronics = findViewById(R.id.listElectronics);
+
+        rv = findViewById(R.id.rv);
         imageElectronicsBack = findViewById(R.id.imageElectronicsBack);
-        imageElectronicsFilter =
-                findViewById(R.id.imageElectronicsFilter);
-        imageElectronicsSearch =
-                findViewById(R.id.imageElectronicsSearch);
+        imageElectronicsFilter = findViewById(R.id.imageElectronicsFilter);
+        imageElectronicsSearch = findViewById(R.id.imageElectronicsSearch);
 
+        products = new ArrayList<>();
+        products.add(new Product(201,"iPhone 15",999,5,"img_iphone","Electronics"));
+        products.add(new Product(202,"Samsung Galaxy S24",899,5,"galaxy_s24","Electronics"));
+        products.add(new Product(203,"Sony Headphones",199,4,"product_headphone","Electronics"));
+        products.add(new Product(204,"Smart Watch",149,4,"smart_watch","Electronics"));
+        products.add(new Product(205,"Dell Laptop",799,5,"dell_laptop","Electronics"));
+        products.add(new Product(206,"Wireless Mouse",25,4,"wireless_mouse","Electronics"));
+        products.add(new Product(207,"Keyboard",45,4,"keyboard","Electronics"));
+        products.add(new Product(208,"Power Bank",35,4,"power_bank","Electronics"));
+        originalProducts = new ArrayList<>(products);
 
-        electronicsArrayList = new ArrayList<>();
-        originalElectronicsList = new ArrayList<>();
+        productAdapter = new ProductAdapter(products, ElectronicsActivity.this);
+        rv.setLayoutManager(new LinearLayoutManager(ElectronicsActivity.this,RecyclerView.VERTICAL,false));
+        rv.setAdapter(productAdapter);
 
-        electronicsArrayList.add(
-                new Electronics(
-                        1,
-                        "iPhone 15",
-                        5,
-                        999f,
-                        R.drawable.img_iphone
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        2,
-                        "Samsung Galaxy S24",
-                        5,
-                        899f,
-                        R.drawable.galaxy_s24
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        3,
-                        "Sony Headphones",
-                        4,
-                        199f,
-                        R.drawable.product_headphone
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        4,
-                        "Smart Watch",
-                        4,
-                        149f,
-                        R.drawable.smart_watch
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        5,
-                        "Dell Laptop",
-                        5,
-                        799f,
-                        R.drawable.dell_laptop
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        6,
-                        "Wireless Mouse",
-                        4,
-                        25f,
-                        R.drawable.wireless_mouse
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        7,
-                        "Keyboard",
-                        4,
-                        45f,
-                        R.drawable.keyboard
-                )
-        );
-
-        electronicsArrayList.add(
-                new Electronics(
-                        8,
-                        "Power Bank",
-                        4,
-                        35f,
-                        R.drawable.power_bank
-                )
-        );
-        originalElectronicsList.addAll(electronicsArrayList);
-
-        electronicsAdapter = new ElectronicsAdapter(
-                ElectronicsActivity.this,
-                electronicsArrayList
-        );
-
-
-        listElectronics.setAdapter(electronicsAdapter);
 
         imageElectronicsBack.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -148,94 +63,74 @@ public class ElectronicsActivity extends AppCompatActivity {
                 finish();
             }
         });
+
         imageElectronicsFilter.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                new AlertDialog.Builder(ElectronicsActivity.this)
-                        .setTitle("Filter")
-                        .setItems(new String[]{
-                                "All",
-                                "Price: Low to High",
-                                "Price: High to Low"
-                        }, (dialog, which) -> {
-
-                            if (which == 0) {
-
-
-                                electronicsArrayList.clear();
-
-                                electronicsArrayList.addAll(originalElectronicsList);
-
-                                electronicsAdapter.notifyDataSetChanged();
-
-                            } else if (which == 1) {
-
-                                Collections.sort(electronicsArrayList,
-                                        Comparator.comparing(Electronics::getPrice));
-
-                                electronicsAdapter.notifyDataSetChanged();
-
-                            } else {
-
-
-                                Collections.sort(electronicsArrayList,
-                                        (e1, e2) -> Float.compare(e2.getPrice(), e1.getPrice()));
-
-                                electronicsAdapter.notifyDataSetChanged();
-                            }
-
-                        })
-                        .show();
-
+                showFilterDialog();
             }
         });
+
         imageElectronicsSearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                EditText editText = new EditText(ElectronicsActivity.this);
-
-                new AlertDialog.Builder(ElectronicsActivity.this)
-                        .setTitle("Search Product")
-                        .setView(editText)
-
-                        .setPositiveButton("Search", (dialog, which) -> {
-
-                            String searchText = editText.getText().toString().trim();
-
-                            ArrayList<Electronics> searchList = new ArrayList<>();
-
-                            for (Electronics item : originalElectronicsList) {
-
-                                if (item.getName().toLowerCase()
-                                        .contains(searchText.toLowerCase())) {
-
-                                    searchList.add(item);
-                                }
-                            }
-
-                            if (searchList.isEmpty()) {
-
-                                Toast.makeText(
-                                        ElectronicsActivity.this,
-                                        "No products found",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                            } else {
-
-                                electronicsArrayList.clear();
-                                electronicsArrayList.addAll(searchList);
-                                electronicsAdapter.notifyDataSetChanged();
-                            }
-
-                        })
-
-                        .setNegativeButton("Cancel", null)
-                        .show();
-
+                showSearchDialog();
             }
         });
+    }
+
+    private void showFilterDialog() {
+        String[] options = {"All", "Price: Low to High", "Price: High to Low"};
+        new AlertDialog.Builder(this)
+                .setTitle("Filter")
+                .setItems(options, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            products.clear();
+                            products.addAll(originalProducts);
+                        } else {
+                            Collections.sort(products, new Comparator<Product>() {
+                                @Override
+                                public int compare(Product a, Product b) {
+                                    return Double.compare(a.getPrice(), b.getPrice());
+                                }
+                            });
+                            if (which == 2) {
+                                Collections.reverse(products);
+                            }
+                        }
+                        productAdapter.notifyDataSetChanged();
+                    }
+                })
+                .show();
+    }
+
+    private void showSearchDialog() {
+        final EditText editText = new EditText(this);
+        new AlertDialog.Builder(this)
+                .setTitle("Search Product")
+                .setView(editText)
+                .setPositiveButton("Search", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String text = editText.getText().toString().trim().toLowerCase();
+                        ArrayList<Product> result = new ArrayList<>();
+                        for (Product product : originalProducts) {
+                            if (product.getName().toLowerCase().contains(text)) {
+                                result.add(product);
+                            }
+                        }
+                        if (result.isEmpty()) {
+                            Toast.makeText(ElectronicsActivity.this, "No products found", Toast.LENGTH_SHORT).show();
+                        } else {
+                            products.clear();
+                            products.addAll(result);
+                            productAdapter.notifyDataSetChanged();
+                        }
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

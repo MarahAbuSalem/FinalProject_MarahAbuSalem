@@ -12,16 +12,15 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Locale;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
+import com.example.finalproject.db.FavoriteDB;
 import com.example.finalproject.models.CartItem;
-import com.example.finalproject.utils.CartManager;
-import com.example.finalproject.utils.FavoriteManager;
-import com.example.finalproject.models.Product;
+import com.example.finalproject.db.CartDB;
+import com.example.finalproject.models.Favorite;
 
 public class ProductDetailsActivity extends AppCompatActivity {
 
@@ -36,11 +35,16 @@ public class ProductDetailsActivity extends AppCompatActivity {
     private TextView selectedSizeView = null;
     private TextView selectedStorageView = null;
 
+    FavoriteDB favoriteDB;
+    CartDB cartDB;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_product_details);
+        favoriteDB = new FavoriteDB(this);
+        cartDB = new CartDB(this);
         initViews();
         receiveDataFromAdapters();
         setupClickListeners();
@@ -127,7 +131,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
             if (dPrice == 0.0) {
                 dPrice = intent.getFloatExtra("product_price", 0.0f);
             }
-            return String.format(Locale.US, "$%.2f", dPrice);
+            return String.format("$%.2f", dPrice);
         }
 
         return "$0.00";
@@ -256,42 +260,40 @@ public class ProductDetailsActivity extends AppCompatActivity {
         textView.setBackground(shape);
     }
     private void setDetailsByName(String name) {
-        int desc = R.string.desc_default;
+        String desc = "High quality product crafted with premium materials. Perfect for everyday use.";
         int revCount = 86;
 
         if (name != null) {
             switch (name) {
                 case "Leather Bag":
-                    desc = R.string.desc_bag;
+                    desc = "Chic and versatile shoulder bag made from premium vegan leather. Perfect for everyday use and special occasions.";
                     revCount = 86;
                     break;
                 case "Glow Skin Care Set":
-                    desc = R.string.desc_skin;
+                    desc = "Complete 5-piece skincare set for a glowing, healthy and hydrated skin. Includes cleanser, toner, serum, moisturizer and eye cream.";
                     revCount = 76;
                     break;
                 case "Modern Fabric Sofa":
-                    desc = R.string.desc_sofa;
+                    desc = "Stylish and comfortable 3-seater sofa perfect for any living room. Made with high-quality fabric and sturdy wooden legs.";
                     revCount = 56;
                     break;
                 case "Hoodie":
-                    desc = R.string.desc_hoodie;
+                    desc = "Comfortable and stylish hoodie made from premium cotton blend fabric. Perfect for everyday wear.";
                     revCount = 85;
                     break;
                 case "Nike Air Max 270":
-                    desc = R.string.desc_nike;
+                    desc = "The Nike Air Max 270 delivers all-day comfort with a large Max Air unit for unrivaled cushioning.";
                     revCount = 98;
                     break;
                 case "iPhone 15":
-                    desc = R.string.desc_iphone;
+                    desc = "The iPhone 15 features a 6.1-inch Super Retina XDR display, A16 Bionic chip, and advanced dual-camera system.";
                     revCount = 120;
                     break;
             }
         }
         if (product_description != null) product_description.setText(desc);
-        if (reviews != null) reviews.setText(getString(R.string.reviews_count, revCount));
+        if (reviews != null) reviews.setText(" (" + revCount + " reviews)");
     }
-
-
 
     private void setupClickListeners() {
         // زر الرجوع
@@ -301,7 +303,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
         if (btn_star != null) btn_star.setOnClickListener(v -> showRatingDialog());
         if (product_rating != null) product_rating.setOnClickListener(v -> showRatingDialog());
 
-        // إضافة للمفضلة والانتقال لشاشة FavoritesActivity
+        // إضافة للمفضلة باستخدام SQLite (FavoriteDB) والانتقال لشاشة FavoriteActivity
         btn_fav.setOnClickListener(v -> {
             int productId = getIntent().getIntExtra("product_id", 0);
             String name = product_name.getText().toString();
@@ -309,14 +311,18 @@ public class ProductDetailsActivity extends AppCompatActivity {
             int image = getIntent().getIntExtra("product_image", R.drawable.ic_launcher_background);
             float rating = extractRating();
 
-            Product product = new Product(productId, name, price, image, rating);
-            FavoriteManager.addToFavorites(product);
-
-            Toast.makeText(ProductDetailsActivity.this, "Added to Favorites!", Toast.LENGTH_SHORT).show();
+            if (!favoriteDB.isFavorite(name)) {
+                Favorite favorite = new Favorite(productId, name, price, image, rating);
+                favoriteDB.insertFavorite(favorite);
+                Toast.makeText(ProductDetailsActivity.this, "Added to Favorites!", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(ProductDetailsActivity.this, "Already in Favorites!", Toast.LENGTH_SHORT).show();
+            }
 
             Intent intent = new Intent(ProductDetailsActivity.this, FavoriteActivity.class);
             startActivity(intent);
         });
+
 
         // زيادة/نقصان الكمية
         plusItem.setOnClickListener(v -> {
@@ -331,21 +337,21 @@ public class ProductDetailsActivity extends AppCompatActivity {
             }
         });
 
-        // إضافة للسلة
+        // إضافة للسلة باستخدام SQLite (CartDB)
         add_to_cart.setOnClickListener(v -> {
-            int productId = getIntent().getIntExtra("product_id",0);
+            int productId = getIntent().getIntExtra("product_id", 0);
             String name = product_name.getText().toString();
             String price = product_price.getText().toString();
             int image = getIntent().getIntExtra("product_image", R.drawable.ic_launcher_background);
 
             CartItem cartItem = new CartItem(productId, name, price, image, quantity);
-            CartManager.addToCart(cartItem);
+            cartDB.insertToCart(cartItem);
 
             Toast.makeText(ProductDetailsActivity.this, "Added (" + quantity + ") to Cart!", Toast.LENGTH_SHORT).show();
         });
 
-        // الشراء المباشر والذهاب للـ Checkout
-        buy_now.setOnClickListener(v -> {
+        // Checkout الشراء المباشر والذهاب للـ 
+            buy_now.setOnClickListener(v -> {
             double cleanPrice = extractPriceAsDouble();
             double subtotalAmount = cleanPrice * quantity;
             double shippingAmount = 10.00;
@@ -381,10 +387,6 @@ public class ProductDetailsActivity extends AppCompatActivity {
 
             // 1. تحديث التقييم في الشاشة الحالية
             product_rating.setText(String.valueOf(newRating));
-
-            //2.تحديث التقييم في شاشة المفضلة باستخدام ID
-            String productName = getIntent().getStringExtra("product_name");
-            FavoriteManager.updateRating(productName, newRating);
 
             Toast.makeText(ProductDetailsActivity.this, "Rating updated!", Toast.LENGTH_SHORT).show();
         });

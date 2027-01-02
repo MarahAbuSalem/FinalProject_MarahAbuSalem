@@ -1,237 +1,132 @@
 package com.example.finalproject.activities;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.ListView;
-import android.widget.TextView;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.finalproject.R;
+import com.example.finalproject.adapters.ProductAdapter;
+import com.example.finalproject.models.Product;
+
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-
-import com.example.finalproject.R;
-import com.example.finalproject.adapters.BeautyAdapter;
-import com.example.finalproject.models.Beauty;
-
-import java.util.ArrayList;
-
 public class BeautyActivity extends AppCompatActivity {
 
-    ListView listBeauty;
-
-    ImageView imageBeautyBack;
-    ImageView imageBeautySearch;
-    ImageView imageBeautyFilter;
-    ImageView ivCategories;
-
-    TextView tvCategories;
-
-    ArrayList<Beauty> beautyArrayList;
-    ArrayList<Beauty> originalBeautyList;
-    BeautyAdapter beautyAdapter;
+    RecyclerView rv;
+    ImageView imageBeautyBack, imageBeautySearch, imageBeautyFilter;
+    ArrayList<Product> products;
+    ArrayList<Product> originalProducts;
+    ProductAdapter productAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_beauty);
 
         // ربط عناصر الصفحة
-        listBeauty = findViewById(R.id.listBeauty);
+        rv = findViewById(R.id.rv);
         imageBeautyBack = findViewById(R.id.imageBeautyBack);
         imageBeautySearch = findViewById(R.id.imageBeautySearch);
         imageBeautyFilter = findViewById(R.id.imageBeautyFilter);
-        beautyArrayList = new ArrayList<>();
-        originalBeautyList = new ArrayList<>();
 
-        beautyArrayList.add(
-                new Beauty(
-                        1,
-                        "Glow Skin Care Set",
-                        5,
-                        29f,
-                        R.drawable.category_beauty
-                )
-        );
+        products = new ArrayList<>();
+        products.add(new Product(301,"Glow Skin Care Set",5,29,"img_glow_skin_care_set","Beauty"));
+        products.add(new Product(302,"Chanel Coco",5,89,"perfume_chanel","Beauty"));
+        products.add(new Product(303,"Matte Lipstick",4,12,"matte_lipstick","Beauty"));
+        products.add(new Product(304,"Eyeshadow Palette",5,45,"eyeshadow_palette","Beauty"));
+        products.add(new Product(305,"Foundation",5,18,"product_beauty","Beauty"));
+        products.add(new Product(306,"Mascara",4,10,"mascara","Beauty"));
+        products.add(new Product(307,"Cerave Cleanser",5,20,"cerave_cleanser","Beauty"));
+        originalProducts = new ArrayList<>(products);
 
-
-        beautyArrayList.add(
-                new Beauty(
-                        2,
-                        "Chanel Coco",
-                        5,
-                        89f,
-                        R.drawable.perfume_chanel
-                )
-        );
-
-
-        beautyArrayList.add(
-                new Beauty(
-                        3,
-                        "Matte Lipstick",
-                        4,
-                        12f,
-                        R.drawable.matte_lipstick
-                )
-        );
-
-
-        beautyArrayList.add(
-                new Beauty(
-                        4,
-                        "Eyeshadow Palette",
-                        5,
-                        45f,
-                        R.drawable.eyeshadow_palette
-                )
-        );
-
-
-        beautyArrayList.add(
-                new Beauty(
-                        5,
-                        "Foundation",
-                        5,
-                        18f,
-                        R.drawable.product_beauty
-                )
-        );
-
-
-        beautyArrayList.add(
-                new Beauty(
-                        6,
-                        "Mascara",
-                        4,
-                        10f,
-                        R.drawable.mascara
-                )
-        );
-
-
-        beautyArrayList.add(
-                new Beauty(
-                        7,
-                        "Cerave Cleanser",
-                        5,
-                        20f,
-                        R.drawable.cerave_cleanser
-                )
-        );
-        originalBeautyList.addAll(beautyArrayList);
-
-        beautyAdapter = new BeautyAdapter(
-                BeautyActivity.this,
-                beautyArrayList
-        );
-
-        listBeauty.setAdapter(beautyAdapter);
+        productAdapter = new ProductAdapter(products, BeautyActivity.this);
+        rv.setLayoutManager(new LinearLayoutManager(BeautyActivity.this,RecyclerView.VERTICAL,false));
+        rv.setAdapter(productAdapter);
 
         imageBeautyBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 finish();
             }
         });
+
         imageBeautyFilter.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                new AlertDialog.Builder(BeautyActivity.this)
-                        .setTitle("Filter")
-                        .setItems(new String[]{
-                                "All",
-                                "Price: Low to High",
-                                "Price: High to Low"
-                        }, (dialog, which) -> {
-
-                            if (which == 0) {
-
-                                beautyArrayList.clear();
-                                beautyArrayList.addAll(originalBeautyList);
-                                beautyAdapter.notifyDataSetChanged();
-
-                            } else if (which == 1) {
-
-                                Collections.sort(
-                                        beautyArrayList,
-                                        Comparator.comparing(Beauty::getPrice)
-                                );
-
-                                beautyAdapter.notifyDataSetChanged();
-
-                            } else {
-
-                                Collections.sort(
-                                        beautyArrayList,
-                                        (b1, b2) -> Float.compare(b2.getPrice(), b1.getPrice())
-                                );
-
-                                beautyAdapter.notifyDataSetChanged();
-
-                            }
-
-                        })
-                        .show();
-
+                showFilterDialog();
             }
         });
+
         imageBeautySearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                EditText editText = new EditText(BeautyActivity.this);
-
-                new AlertDialog.Builder(BeautyActivity.this)
-                        .setTitle("Search Product")
-                        .setView(editText)
-
-                        .setPositiveButton("Search", (dialog, which) -> {
-
-                            String searchText = editText.getText().toString().trim();
-
-                            ArrayList<Beauty> searchList = new ArrayList<>();
-
-                            for (Beauty item : originalBeautyList) {
-
-                                if (item.getName().toLowerCase()
-                                        .contains(searchText.toLowerCase())) {
-
-                                    searchList.add(item);
-                                }
-                            }
-
-                            if (searchList.isEmpty()) {
-
-                                Toast.makeText(
-                                        BeautyActivity.this,
-                                        "No products found",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                            } else {
-
-                                beautyArrayList.clear();
-                                beautyArrayList.addAll(searchList);
-                                beautyAdapter.notifyDataSetChanged();
-                            }
-
-                        })
-
-                        .setNegativeButton("Cancel", null)
-                        .show();
-
+                showSearchDialog();
             }
         });
+    }
 
+    private void showFilterDialog() {
+        String[] options = {"All", "Price: Low to High", "Price: High to Low"};
+        new AlertDialog.Builder(this)
+                .setTitle("Filter")
+                .setItems(options, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            products.clear();
+                            products.addAll(originalProducts);
+                        } else {
+                            Collections.sort(products, new Comparator<Product>() {
+                                @Override
+                                public int compare(Product a, Product b) {
+                                    return Double.compare(a.getPrice(), b.getPrice());
+                                }
+                            });
+                            if (which == 2) {
+                                Collections.reverse(products);
+                            }
+                        }
+                        productAdapter.notifyDataSetChanged();
+                    }
+                })
+                .show();
+    }
+
+    private void showSearchDialog() {
+        final EditText editText = new EditText(this);
+        new AlertDialog.Builder(this)
+                .setTitle("Search Product")
+                .setView(editText)
+                .setPositiveButton("Search", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String text = editText.getText().toString().trim().toLowerCase();
+                        ArrayList<Product> result = new ArrayList<>();
+                        for (Product product : originalProducts) {
+                            if (product.getName().toLowerCase().contains(text)) {
+                                result.add(product);
+                            }
+                        }
+                        if (result.isEmpty()) {
+                            Toast.makeText(BeautyActivity.this, "No products found", Toast.LENGTH_SHORT).show();
+                        } else {
+                            products.clear();
+                            products.addAll(result);
+                            productAdapter.notifyDataSetChanged();
+                        }
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }
